@@ -1,0 +1,2506 @@
+
+* {
+    /* Ajusta el modelo de calculo del tamaño: border-box. */
+    box-sizing: border-box;
+}
+
+/* Variables y ajustes base de tipografia y renderizado. */
+:root {
+    /* Ajusta el esquema claro u oscuro: light. */
+    color-scheme: light;
+    /* Ajusta la familia tipografica: Arial, Helvetica, sans-serif. */
+    font-family: Arial, Helvetica, sans-serif;
+    /* Ajusta el tamaño de la letra: 15px. */
+    font-size: 15px;
+    /* Ajusta el color: #373737. */
+    color: #373737;
+    /* Ajusta el fondo: #f7f7ef. */
+    background: #f7f7ef;
+    /* Ajusta si se permiten fuentes sintetizadas: none. */
+    font-synthesis: none;
+    /* Ajusta el ajuste text-rendering: optimizeLegibility. */
+    text-rendering: optimizeLegibility;
+    /* Ajusta el suavizado de fuentes WebKit: antialiased. */
+    -webkit-font-smoothing: antialiased;
+    /* Ajusta el suavizado de fuentes macOS: grayscale. */
+    -moz-osx-font-smoothing: grayscale;
+
+    /* Ajusta el ajuste --color-green: #5b974b. */
+    --color-green: #5b974b;
+    /* Ajusta el ajuste --color-green-dark: #477e3a. */
+    --color-green-dark: #477e3a;
+    /* Ajusta el ajuste --color-text: #373737. */
+    --color-text: #373737;
+    /* Ajusta el ajuste --color-muted-green: #819c7b. */
+    --color-muted-green: #819c7b;
+    /* Ajusta el ajuste --surface: #ffffff. */
+    --surface: #ffffff;
+    /* Ajusta el ajuste --card-shadow: 0 2px 5px rgb(0 0 0 / 22%). */
+    --card-shadow: 0 2px 5px rgb(0 0 0 / 22%);
+}
+
+/* Configuracion general del documento. */
+body {
+    /* Ajusta el ancho minimo: 320px. */
+    min-width: 320px;
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el color: rgb(22, 21, 21). */
+    color: rgb(22, 21, 21);
+    /* Ajusta el fondo con el valor escrito en las siguientes líneas. */
+    background:
+        /* Establece un fondo gris claro como unica capa. */
+        rgb(240, 243, 237);
+}
+
+/* Contenedor principal del encabezado con imagen de fondo. */
+.contenedor {
+    /* Ajusta el posicionamiento: relative. */
+    position: relative;
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta la altura minima: 146px. */
+    min-height: 146px;
+    /* Ajusta la alineacion de los elementos: center. */
+    place-items:center;
+    /* Ajusta como se muestran los desbordes: hidden. */
+    overflow: hidden;
+    /* Ajusta el aislamiento de la capa: isolate. */
+    isolation: isolate;
+    /* Ajusta el radio de las esquinas: 28px 28px. */
+    border-radius: 28px 28px;
+    /* Ajusta el fondo: #26332b. */
+    background: #26332b;
+}
+
+.imagen {
+    /* Ajusta el posicionamiento: absolute. */
+    position: absolute;
+    /* Ajusta las distancias desde los cuatro bordes: 0. */
+    inset: 0;
+    /* Ajusta el nivel de superposicion: -2. */
+    z-index: -2;
+    /* Ajusta el ancho: 100%. */
+    width: 100%;
+    /* Ajusta la altura: 100%. */
+    height: 100%;
+    /* Ajusta como se ajusta la imagen: cover. */
+    object-fit: cover;
+    /* Ajusta el punto de recorte de la imagen: center 32%. */
+    object-position: center 32%;
+    /* Ajusta el radio de las esquinas: inherit. */
+    border-radius: inherit;
+}
+
+/* Capa semitransparente sobre la imagen del encabezado. */
+.contenedor::before {
+    /* Ajusta el posicionamiento: absolute. */
+    position: absolute;
+    /* Ajusta las distancias desde los cuatro bordes: 0. */
+    inset: 0;
+    /* Ajusta el nivel de superposicion: -1. */
+    z-index: -1;
+    /* Ajusta el contenido generado: "". */
+    content: "";
+    /* Ajusta si el elemento recibe eventos del puntero: none. */
+    pointer-events: none;
+    /* Ajusta el fondo con los degradados escritos en las siguientes líneas. */
+    background:
+        /* Aplica una capa oscura desde los lados y mantiene el centro mas claro. */
+        linear-gradient(90deg, rgb(14 28 19 / 58%), rgb(14 28 19 / 22%) 50%, rgb(25 8 12 / 48%)),
+        /* Aplica un degradado superior e inferior sobre la imagen. */
+        linear-gradient(180deg, rgb(0 0 0 / 12%), transparent 55%, rgb(0 0 0 / 24%));
+}
+
+/* Franja tricolor situada al pie del encabezado. */
+.contenedor::after {
+    /* Ajusta el posicionamiento: absolute. */
+    position: absolute;
+    /* Ajusta la posicion desde la derecha: 0. */
+    right: 0;
+    /* Ajusta la posicion desde abajo: 0. */
+    bottom: 0;
+    /* Ajusta la posicion desde la izquierda: 0. */
+    left: 0;
+    /* Ajusta el nivel de superposicion: -1. */
+    z-index: -1;
+    /* Ajusta la altura: 4px. */
+    height: 4px;
+    /* Ajusta el contenido generado: "". */
+    content: "";
+    /* Ajusta el fondo: linear-gradient(90deg, #16834a 0 33.33%, #f5f1e7 33.33% 66.67%, #d91f35 66.67%). */
+    background: linear-gradient(90deg, #16834a 0 33.33%, #f5f1e7 33.33% 66.67%, #d91f35 66.67%);
+}
+
+/* Marca principal: logo y titulo sobre el encabezado. */
+.marcado {
+    /* Ajusta el tipo de caja o distribucion: flex. */
+    display: flex;
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la separacion entre elementos: 12px. */
+    gap: 12px;
+    /* Ajusta el relleno interno: 12px 20px. */
+    padding: 12px 20px;
+    /* Ajusta los bordes: 1px solid rgb(255 255 255 / 48%). */
+    border: 1px solid rgb(255 255 255 / 48%);
+    /* Ajusta el radio de las esquinas: 20px. */
+    border-radius: 20px;
+    /* Ajusta el fondo: rgb(22 35 28 / 48%). */
+    background: rgb(22 35 28 / 48%);
+    /* Ajusta la sombra: 0 8px 24px rgb(0 0 0 / 24%). */
+    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+    /* Ajusta el efecto aplicado detras del elemento: blur(5px). */
+    backdrop-filter: blur(5px);
+}
+
+.logo {
+    /* Ajusta el tipo de caja o distribucion: block. */
+    display: block;
+    /* Ajusta el crecimiento y encogimiento flexible: 0 0 auto. */
+    flex: 0 0 auto;
+    /* Ajusta el ancho: clamp(88px, 12vw, 124px). */
+    width: clamp(88px, 12vw, 124px);
+    /* Ajusta la altura maxima: 112px. */
+    max-height: 112px;
+    /* Ajusta el relleno interno: 7px. */
+    padding: 7px;
+    /* Ajusta los bordes: 2px solid rgb(255 255 255 / 82%). */
+    border: 2px solid rgb(255 255 255 / 82%);
+    /* Ajusta el radio de las esquinas: 50%. */
+    border-radius: 50%;
+    /* Ajusta el fondo: #f3f2f2. */
+    background: #f3f2f2;
+    /* Ajusta como se ajusta la imagen: contain. */
+    object-fit: contain;
+    /* Ajusta la sombra: 0 3px 10px rgb(0 0 0 / 28%). */
+    box-shadow: 0 3px 10px rgb(0 0 0 / 28%);
+}
+
+/* Titulo principal mostrado dentro de la marca. */
+.marcado h1 {
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el color: #cc0707. */
+    color: #cc0707;
+    /* Ajusta el tamaño de la letra: clamp(2.8rem, 6.6vw, 4.8rem). */
+    font-size: clamp(2.8rem, 6.6vw, 4.8rem);
+    /* Ajusta el grosor de la letra: 800. */
+    font-weight: 800;
+    /* Ajusta la separacion entre letras: .015em. */
+    letter-spacing: .015em;
+    /* Ajusta la altura de cada linea: 1. */
+    line-height: 1;
+    /* Ajusta la sombra del texto: 0 2px 2px rgb(0 0 0 / 42%), 0 5px 14px rgb(0 0 0 / 44%). */
+    text-shadow: 0 2px 2px rgb(0 0 0 / 42%), 0 5px 14px rgb(0 0 0 / 44%);
+}
+
+/* Subtitulo debajo de la marca principal. */
+.nombre {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta la altura minima: 45px. */
+    min-height: 45px;
+    /* Ajusta la alineacion de los elementos: center. */
+    place-items: center;
+    /* Ajusta el radio de las esquinas: 28px 28px. */
+    border-radius: 28px 28px;
+    /* Ajusta el borde inferior: 2px solid #d5dfd1. */
+    border-bottom: 2px solid #d5dfd1;
+    /* Ajusta el fondo: rgb(248 248 246 / 88%). */
+    background: rgb(248 248 246 / 88%);
+}
+
+/* Texto secundario con el nombre de la empresa. */
+.nombre p {
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el color: var(--color-text). */
+    color: var(--color-text);
+    /* Ajusta el tamaño de la letra: clamp(1rem, 2.2vw, 1.25rem). */
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    /* Ajusta la separacion entre letras: .015em. */
+    letter-spacing: .015em;
+}
+
+/* Contenedor que limita el ancho del encabezado. */
+.encabezado {
+    /* Ajusta el ancho: min(100%, 1280px). */
+    width: min(100%, 1280px);
+    /* Ajusta los margenes externos: 0 auto. */
+    margin: 0 auto;
+    /* Ajusta el relleno interno: 10px 10px 0. */
+    padding: 10px 10px 0;
+}
+
+/* Menu desplegable accesible construido con details y summary. */
+.menu-flechas summary{
+    /* Ajusta el fondo: #78B888. */
+    background:#78B888;
+    /* Ajusta el relleno interno: 8px 12px. */
+    padding: 8px 12px;
+    /* Ajusta el radio de las esquinas: 6px. */
+    border-radius: 6px;
+    /* Ajusta la forma del cursor: pointer. */
+    cursor: pointer;
+    /* Ajusta el tamaño de la letra: 16px. */
+    font-size: 16px;
+}
+.menu-flechas summary::-webkit-details-marker{
+    /* Oculta el marcador nativo para usar el menu desplegable personalizado. */
+    display: none;
+}
+
+/* Lista desplegable del menu secundario. */
+.menu-flechas ul {
+    /* Ajusta el estilo de la lista: none. */
+    list-style: none;
+    /* Ajusta los margenes externos: 4px 0 0. */
+    margin: 4px 0 0;
+    /* Ajusta el relleno interno: 8px. */
+    padding: 8px;
+    /* Ajusta el fondo: rgb(71 126 58 / 18%). */
+    background:rgb(71 126 58 / 18%);
+    /* Ajusta los bordes: 1px solid #ccc. */
+    border:1px solid #ccc;
+    /* Ajusta el radio de las esquinas: 6px. */
+    border-radius: 6px;
+}
+/* Contenedor relativo usado por el desplegable. */
+.desplegable{
+    /* Ajusta el posicionamiento: relative. */
+    position: relative;
+    /* Ajusta el tipo de caja o distribucion: inline-block. */
+    display: inline-block;
+}
+/* Cambio visual al colocar el cursor sobre el menu desplegable. */
+.menu-flechas:hover{
+/* Ajusta el fondo: rgb(71 126 58 / 18%). */
+background:rgb(71 126 58 / 18%);
+}
+
+/* Navegacion principal horizontal. */
+.menu{
+    /* Ajusta el tipo de caja o distribucion: flex. */
+    display: flex;
+    /* Ajusta si los elementos flexibles pueden pasar de linea: wrap. */
+    flex-wrap: wrap;
+    /* Ajusta la distribucion horizontal o principal: center. */
+    justify-content: center;
+    /* Ajusta la separacion entre elementos: 8px. */
+    gap: 8px;
+    /* Ajusta el relleno interno: 12px 0. */
+    padding: 12px 0;
+    /* Ajusta el borde inferior: 1px solid rgb(71 126 58 / 18%). */
+    border-bottom: 1px solid rgb(71 126 58 / 18%);
+}
+
+/* Estados visuales de los enlaces de navegacion. */
+.menu a {
+    /* Ajusta el tipo de caja o distribucion: inline-flex. */
+    display: inline-flex;
+    /* Ajusta la altura minima: 40px. */
+    min-height: 40px;
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la distribucion horizontal o principal: center. */
+    justify-content: center;
+    /* Ajusta el relleno interno: 0 20px. */
+    padding: 0 20px;
+    /* Ajusta los bordes: 1px solid transparent. */
+    border: 1px solid transparent;
+    /* Ajusta el radio de las esquinas: 999px. */
+    border-radius: 999px;
+    /* Ajusta el color: var(--color-text). */
+    color: var(--color-text);
+    /* Ajusta el tamaño de la letra: .95rem. */
+    font-size: .95rem;
+    /* Ajusta el grosor de la letra: 600. */
+    font-weight: 600;
+    /* Ajusta la decoracion del texto: none. */
+    text-decoration: none;
+    /* Ajusta la animacion del cambio de estado: background-color .18s ease, color .18s ease, border-color .18s ease. */
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+    /* Ajusta el color del borde: rgb(71 126 58 / 30%). */
+    border-color: rgb(71 126 58 / 30%);
+    /* Ajusta el fondo: rgb(91 151 75 / 10%). */
+    background: rgb(91 151 75 / 10%);
+    /* Ajusta el color: var(--color-green-dark). */
+    color: var(--color-green-dark);
+}
+
+.menu a[aria-current="page"] {
+    /* Ajusta el fondo: var(--color-green). */
+    background: var(--color-green);
+    /* Ajusta el color: #fff. */
+    color: #fff;
+}
+
+.menu a:focus-visible,
+.enlace:focus-visible {
+    /* Ajusta el contorno externo: 3px solid #9fc68f. */
+    outline: 3px solid #9fc68f;
+    /* Ajusta la separacion del contorno: 3px. */
+    outline-offset: 3px;
+}
+
+/* Contenedor general del contenido de las paginas. */
+.contenido {
+    /* Ajusta el ancho: min(100%, 1280px). */
+    width: min(100%, 1280px);
+    /* Ajusta los margenes externos: 0 auto. */
+    margin: 0 auto;
+    /* Ajusta el relleno interno: 0 10px 48px. */
+    padding: 0 10px 48px;
+}
+
+/* Bloque informativo de la seccion Nosotros. */
+.seccion-nosotros {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta las columnas de la cuadricula: minmax(0, 1fr) minmax(290px, 38%). */
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 38%);
+    /* Ajusta la alineacion vertical o transversal: start. */
+    align-items: start;
+    /* Ajusta la separacion entre elementos: 24px. */
+    gap: 24px;
+    /* Ajusta la altura minima: 130px. */
+    min-height: 130px;
+    /* Ajusta el relleno interno: 12px 0 14px. */
+    padding: 12px 0 14px;
+}
+
+.texto-nosotros h2,
+.seccion-productos > h2 {
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el tamaño de la letra: 1.4rem. */
+    font-size: 1.4rem;
+    /* Ajusta el grosor de la letra: 400. */
+    font-weight: 400;
+    /* Ajusta la altura de cada linea: 1.3. */
+    line-height: 1.3;
+}
+
+/* Parrafo explicativo de la seccion Nosotros. */
+.texto-nosotros p {
+    /* Ajusta el ancho maximo: 740px. */
+    max-width: 740px;
+    /* Ajusta los margenes externos: 14px 0 0. */
+    margin: 14px 0 0;
+    /* Ajusta el tamaño de la letra: 1rem. */
+    font-size: 1rem;
+    /* Ajusta la altura de cada linea: 1.2. */
+    line-height: 1.2;
+}
+
+/* Galeria de imagenes de ganado. */
+.galeria-ganado {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta las columnas de la cuadricula: repeat(2, minmax(0, 1fr)). */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Ajusta la separacion entre elementos: 14px. */
+    gap: 14px;
+    /* Ajusta el ancho minimo: 0. */
+    min-width: 0;
+    /* Ajusta el relleno superior: 4px. */
+    padding-top: 4px;
+}
+
+/* Tarjeta individual dentro de la galeria. */
+.tarjeta-ganado {
+    /* Ajusta el posicionamiento: relative. */
+    position: relative;
+    /* Ajusta la altura: 90px. */
+    height: 90px;
+    /* Ajusta el ancho minimo: 0. */
+    min-width: 0;
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta como se muestran los desbordes: hidden. */
+    overflow: hidden;
+    /* Ajusta los bordes: 1px solid rgb(67 77 57 / 16%). */
+    border: 1px solid rgb(67 77 57 / 16%);
+    /* Ajusta el radio de las esquinas: 13px. */
+    border-radius: 13px;
+    /* Ajusta el fondo: #d6ddc9. */
+    background: #d6ddc9;
+    /* Ajusta la sombra: var(--card-shadow). */
+    box-shadow: var(--card-shadow);
+}
+
+.imagen-ganado {
+    /* Ajusta el tipo de caja o distribucion: block. */
+    display: block;
+    /* Ajusta el ancho: 100%. */
+    width: 100%;
+    /* Ajusta la altura: 100%. */
+    height: 100%;
+    /* Ajusta como se ajusta la imagen: cover. */
+    object-fit: cover;
+}
+
+/* Posicion del recorte aplicada a las imagenes bovinas. */
+.tarjeta-bovinos .imagen-ganado {
+    /* Ajusta el punto de recorte de la imagen: center 35%. */
+    object-position: center 35%;
+}
+
+/* Etiqueta descriptiva colocada sobre cada imagen. */
+.tarjeta-ganado figcaption {
+    /* Ajusta el posicionamiento: absolute. */
+    position: absolute;
+    /* Ajusta la posicion desde abajo: 7px. */
+    bottom: 7px;
+    /* Ajusta la posicion desde la izquierda: 7px. */
+    left: 7px;
+    /* Ajusta el relleno interno: 3px 7px. */
+    padding: 3px 7px;
+    /* Ajusta el radio de las esquinas: 4px. */
+    border-radius: 4px;
+    /* Ajusta el fondo: rgb(255 255 255 / 94%). */
+    background: rgb(255 255 255 / 94%);
+    /* Ajusta el color: #383838. */
+    color: #383838;
+    /* Ajusta el tamaño de la letra: .68rem. */
+    font-size: .68rem;
+    /* Ajusta la altura de cada linea: 1.1. */
+    line-height: 1.1;
+}
+
+/* Catalogo de productos y bloque de contacto lateral. */
+/* Espaciado superior de la seccion de productos. */
+.seccion-productos {
+    /* Ajusta el relleno superior: 0. */
+    padding-top: 0;
+}
+
+/* Reparto lateral del catalogo y el bloque de contacto. */
+.catalogo {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta las columnas de la cuadricula: minmax(180px, 23%) minmax(0, 1fr). */
+    grid-template-columns: minmax(180px, 23%) minmax(0, 1fr);
+    /* Ajusta la alineacion vertical o transversal: start. */
+    align-items: start;
+    /* Ajusta la separacion entre elementos: 24px. */
+    gap: 24px;
+    /* Ajusta el margen superior: 14px. */
+    margin-top: 14px;
+}
+
+/* Titulos y listas informativas del catalogo. */
+.texto-catalogo h3 {
+    /* Ajusta los margenes externos: 0 0 8px. */
+    margin: 0 0 8px;
+    /* Ajusta el tamaño de la letra: 1.16rem. */
+    font-size: 1.16rem;
+    /* Ajusta el grosor de la letra: 400. */
+    font-weight: 400;
+}
+
+.texto-catalogo ul {
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el relleno izquierdo: 42px. */
+    padding-left: 42px;
+    /* Ajusta el tamaño de la letra: .98rem. */
+    font-size: .98rem;
+    /* Ajusta la altura de cada linea: 1.1. */
+    line-height: 1.1;
+}
+
+/* Bloque lateral con datos y enlaces de contacto. */
+.bloque-contacto {
+    /* Ajusta el margen superior: 17px. */
+    margin-top: 17px;
+}
+
+.bloque-contacto p {
+    /* Ajusta los margenes externos: 0 0 14px. */
+    margin: 0 0 14px;
+    /* Ajusta el tamaño de la letra: .98rem. */
+    font-size: .98rem;
+}
+
+/* Grupo flexible para mostrar los enlaces de redes sociales. */
+.enlaces-redes {
+    /* Ajusta el tipo de caja o distribucion: flex. */
+    display: flex;
+    /* Ajusta si los elementos flexibles pueden pasar de linea: wrap. */
+    flex-wrap: wrap;
+    /* Ajusta la separacion entre elementos: 12px. */
+    gap: 12px;
+}
+
+/* Botones reutilizables para enlaces de accion. */
+.boton {
+    /* Ajusta el tipo de caja o distribucion: inline-flex. */
+    display: inline-flex;
+    /* Ajusta el ancho minimo: 84px. */
+    min-width: 84px;
+    /* Ajusta la altura minima: 36px. */
+    min-height: 36px;
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la distribucion horizontal o principal: center. */
+    justify-content: center;
+    /* Ajusta el relleno interno: 0 12px. */
+    padding: 0 12px;
+    /* Ajusta el radio de las esquinas: 7px. */
+    border-radius: 7px;
+    /* Ajusta el fondo: var(--color-green). */
+    background: var(--color-green);
+    /* Ajusta la sombra: 0 2px 5px rgb(0 0 0 / 26%). */
+    box-shadow: 0 2px 5px rgb(0 0 0 / 26%);
+    /* Ajusta el color: #fff. */
+    color: #fff;
+    /* Ajusta el tamaño de la letra: .78rem. */
+    font-size: .78rem;
+    /* Ajusta la decoracion del texto: none. */
+    text-decoration: none;
+    /* Ajusta la animacion del cambio de estado: background-color .18s ease, transform .18s ease, box-shadow .18s ease. */
+    transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.boton:hover,
+.boton:focus-visible {
+    /* Ajusta la transformacion visual: translateY(-1px). */
+    transform: translateY(-1px);
+    /* Ajusta el fondo: var(--color-green-dark). */
+    background: var(--color-green-dark);
+    /* Ajusta la sombra: 0 4px 8px rgb(0 0 0 / 22%). */
+    box-shadow: 0 4px 8px rgb(0 0 0 / 22%);
+}
+
+.boton:focus-visible {
+    /* Ajusta el contorno externo: 3px solid #9fc68f. */
+    outline: 3px solid #9fc68f;
+    /* Ajusta la separacion del contorno: 3px. */
+    outline-offset: 3px;
+}
+
+/* Tarjetas compactas de productos principales. */
+.lista-productos {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta las columnas de la cuadricula: repeat(3, minmax(0, 1fr)). */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Ajusta la separacion entre elementos: 12px 16px. */
+    gap: 12px 16px;
+    /* Ajusta el relleno superior: 22px. */
+    padding-top: 22px;
+}
+
+.tarjeta-producto {
+    /* Ajusta el tipo de caja o distribucion: flex. */
+    display: flex;
+    /* Ajusta la altura minima: 74px. */
+    min-height: 74px;
+    /* Ajusta la direccion del contenido flexible: column. */
+    flex-direction: column;
+    /* Ajusta la distribucion horizontal o principal: center. */
+    justify-content: center;
+    /* Ajusta el relleno interno: 10px 14px. */
+    padding: 10px 14px;
+    /* Ajusta los bordes: 1px solid rgb(95 95 95 / 8%). */
+    border: 1px solid rgb(95 95 95 / 8%);
+    /* Ajusta el radio de las esquinas: 12px. */
+    border-radius: 12px;
+    /* Ajusta el fondo: rgb(247 247 246 / 78%). */
+    background: rgb(247 247 246 / 78%);
+    /* Ajusta la sombra: var(--card-shadow). */
+    box-shadow: var(--card-shadow);
+}
+/* Icono vectorial de cada tarjeta de producto. */
+.icono-producto {
+    /* Ajusta el ancho: 31px. */
+    width: 31px;
+    /* Ajusta la altura: 31px. */
+    height: 31px;
+    /* Ajusta el margen inferior: 1px. */
+    margin-bottom: 1px;
+    /* Ajusta el relleno grafico: none. */
+    fill: none;
+    /* Ajusta el trazo grafico: #888a84. */
+    stroke: #888a84;
+    /* Ajusta la forma de los extremos del trazo: round. */
+    stroke-linecap: round;
+    /* Ajusta la forma de las uniones del trazo: round. */
+    stroke-linejoin: round;
+    /* Ajusta el grosor del trazo: 2.1. */
+    stroke-width: 2.1;
+}
+
+/* Nombre mostrado dentro de cada tarjeta de producto. */
+.tarjeta-producto h4 {
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el tamaño de la letra: 1.04rem. */
+    font-size: 1.04rem;
+    /* Ajusta el grosor de la letra: 400. */
+    font-weight: 400;
+    /* Ajusta la altura de cada linea: 1.2. */
+    line-height: 1.2;
+}
+
+/* Bloque auxiliar de informacion y enlaces. */
+/* Bloque auxiliar de informacion y enlaces. */
+.informacion {
+    /* Ajusta la familia tipografica: arial,. */
+    font-family: arial,;
+    /* Ajusta el tamaño de la letra: 30px. */
+    font-size:30px;
+    /* Ajusta la alineacion del texto: center. */
+    text-align: center;
+}
+/* Enlaces dentro del bloque auxiliar de informacion. */
+.informacion a{
+/* Ajusta el color: black. */
+color: black;
+}
+
+/* Estilos generales de las paginas secundarias. */
+/* Espaciado superior reservado para las paginas internas. */
+.pagina-secundaria {
+    /* Ajusta el relleno superior: 28px. */
+    padding-top: 28px;
+}
+
+/* Introduccion y titulos principales de las paginas internas. */
+.introduccion {
+    /* Ajusta el ancho maximo: 760px. */
+    max-width: 760px;
+    /* Ajusta el margen inferior: 28px. */
+    margin-bottom: 28px;
+}
+
+/* Etiqueta superior de la introduccion interna. */
+.introduccion .texto-pequeno {
+    /* Ajusta los margenes externos: 0 0 6px. */
+    margin: 0 0 6px;
+    /* Ajusta el color: var(--color-green-dark). */
+    color: var(--color-green-dark);
+    /* Ajusta el tamaño de la letra: .82rem. */
+    font-size: .82rem;
+    /* Ajusta el grosor de la letra: 700. */
+    font-weight: 700;
+    /* Ajusta la separacion entre letras: .12em. */
+    letter-spacing: .12em;
+    /* Ajusta la transformacion de mayusculas o minusculas: uppercase. */
+    text-transform: uppercase;
+    /* Ajusta la alineacion del texto: center. */
+    text-align:center;
+}
+
+/* Titulo principal de la pagina interna. */
+.introduccion h2 {
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el color: #29352a. */
+    color: #29352a;
+    /* Ajusta el tamaño de la letra: clamp(2rem, 4vw, 2.8rem). */
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    /* Ajusta la altura de cada linea: 1.1. */
+    line-height: 1.1;
+    /* Ajusta la alineacion del texto: center. */
+    text-align:center;
+    /* Ajusta el ajuste automatico del texto: calc(). */
+    text-wrap:calc();
+}
+
+/* Texto introductorio situado al final del encabezado. */
+.introduccion > p:last-child {
+    /* Ajusta los margenes externos: 12px 0 0. */
+    margin: 12px 0 0;
+    /* Ajusta el tamaño de la letra: 1.05rem. */
+    font-size: 1.05rem;
+    /* Ajusta la altura de cada linea: 1.65. */
+    line-height: 1.65;
+    /* Ajusta la alineacion del texto: center. */
+    text-align: center;
+}
+
+/* Cuadricula de historias y tarjetas de catalogo. */
+/* Cuadricula de historias y tarjetas de catalogo. */
+.lista-historia,
+.lista-catalogo {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta las columnas de la cuadricula: repeat(2, minmax(0, 1fr)). */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Ajusta la separacion entre elementos: 20px. */
+    gap: 20px;
+}
+
+/* Tarjetas reutilizadas por historia, catalogo y contacto. */
+.tarjeta-historia,
+.tarjeta-catalogo,
+.panel-contacto {
+    /* Ajusta como se muestran los desbordes: hidden. */
+    overflow: hidden;
+    /* Ajusta los bordes: 1px solid rgb(71 126 58 / 12%). */
+    border: 1px solid rgb(71 126 58 / 12%);
+    /* Ajusta el radio de las esquinas: 16px. */
+    border-radius: 16px;
+    /* Ajusta el fondo: rgb(255 255 255 / 84%). */
+    background: rgb(255 255 255 / 84%);
+    /* Ajusta la sombra: var(--card-shadow). */
+    box-shadow: var(--card-shadow);
+}
+
+/* Imagen superior de las tarjetas de historia. */
+.tarjeta-historia img {
+    /* Ajusta el tipo de caja o distribucion: block. */
+    display: block;
+    /* Ajusta el ancho: 100%. */
+    width: 100%;
+    /* Ajusta la altura: 220px. */
+    height: 220px;
+    /* Ajusta como se ajusta la imagen: cover. */
+    object-fit: cover;
+}
+
+/* Cuerpo textual de las tarjetas de historia. */
+.texto-historia {
+    /* Ajusta el relleno interno: 20px. */
+    padding: 20px;
+}
+
+/* Titulos comunes de las tarjetas de historia, catalogo y panel. */
+.texto-historia h3,
+.tarjeta-catalogo h3,
+.panel-contacto h3 {
+    /* Ajusta los margenes externos: 0 0 8px. */
+    margin: 0 0 8px;
+    /* Ajusta el color: #344735. */
+    color: #344735;
+    /* Ajusta el tamaño de la letra: 1.3rem. */
+    font-size: 1.3rem;
+}
+
+/* Texto descriptivo comun de las tarjetas y el panel. */
+.texto-historia p,
+.tarjeta-catalogo p,
+.panel-contacto p {
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta la altura de cada linea: 1.65. */
+    line-height: 1.65;
+}
+
+/* Cuatro columnas para el catalogo en pantallas grandes. */
+.lista-catalogo {
+    /* Ajusta las columnas de la cuadricula: repeat(4, minmax(0, 1fr)). */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Imagen del producto dentro de la tarjeta de catalogo. */
+.tarjeta-catalogo img {
+    /* Ajusta el tipo de caja o distribucion: block. */
+    display: block;
+    /* Ajusta el ancho: 100%. */
+    width: 100%;
+    /* Ajusta la altura: 210px. */
+    height: 210px;
+    /* Ajusta como se ajusta la imagen: cover. */
+    object-fit: cover;
+}
+
+/* Contenedor textual dentro de cada tarjeta de catalogo. */
+.tarjeta-catalogo > div {
+    /* Ajusta el relleno interno: 16px. */
+    padding: 16px;
+}
+
+/* Nombre del producto en la tarjeta de catalogo. */
+.tarjeta-catalogo h3 {
+    /* Ajusta el tamaño de la letra: 1.15rem. */
+    font-size: 1.15rem;
+}
+
+/* Panel inferior reutilizable para convocar a la accion. */
+.panel-contacto {
+    /* Ajusta el tipo de caja o distribucion: flex. */
+    display: flex;
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la distribucion horizontal o principal: space-between. */
+    justify-content: space-between;
+    /* Ajusta la separacion entre elementos: 24px. */
+    gap: 24px;
+    /* Ajusta el relleno interno: clamp(20px, 4vw, 36px). */
+    padding: clamp(20px, 4vw, 36px);
+}
+
+/* Limita el ancho del texto dentro del panel de accion. */
+.texto-panel {
+    /* Ajusta el ancho maximo: 700px. */
+    max-width: 700px;
+}
+
+/* Texto secundario colocado despues del contenido principal del panel. */
+.panel-contacto p + p {
+    /* Ajusta el margen superior: 14px. */
+    margin-top: 14px;
+    /* Ajusta el color: #656a63. */
+    color: #656a63;
+    /* Ajusta el tamaño de la letra: .92rem. */
+    font-size: .92rem;
+}
+
+/* Contenedor flexible para los botones o enlaces del panel. */
+.acciones-contacto {
+    /* Ajusta el tipo de caja o distribucion: flex. */
+    display: flex;
+    /* Ajusta el crecimiento y encogimiento flexible: 0 0 auto. */
+    flex: 0 0 auto;
+    /* Ajusta la direccion del contenido flexible: column. */
+    flex-direction: column;
+    /* Ajusta la alineacion vertical o transversal: flex-start. */
+    align-items: flex-start;
+    /* Ajusta la separacion entre elementos: 14px. */
+    gap: 14px;
+}
+
+/* Enlace textual reutilizable con estilo destacado. */
+.enlace {
+    /* Ajusta el color: var(--color-green-dark). */
+    color: var(--color-green-dark);
+    /* Ajusta el grosor de la letra: 700. */
+    font-weight: 700;
+    /* Ajusta el grosor de la decoracion: 1px. */
+    text-decoration-thickness: 1px;
+    /* Ajusta la separacion del subrayado: 3px. */
+    text-underline-offset: 3px;
+}
+
+/* Adaptacion de las cuadriculas y del panel para pantallas medianas. */
+@media (max-width: 760px) {
+    .lista-catalogo {
+        /* Ajusta las columnas de la cuadricula: repeat(2, minmax(0, 1fr)). */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel-contacto {
+        /* Ajusta la alineacion vertical o transversal: flex-start. */
+        align-items: flex-start;
+        /* Ajusta la direccion del contenido flexible: column. */
+        flex-direction: column;
+    }
+
+    .acciones-contacto {
+        /* Ajusta la direccion del contenido flexible: row. */
+        flex-direction: row;
+        /* Ajusta si los elementos flexibles pueden pasar de linea: wrap. */
+        flex-wrap: wrap;
+        /* Ajusta la alineacion vertical o transversal: center. */
+        align-items: center;
+    }
+
+    .seccion-nosotros {
+        /* Ajusta las columnas de la cuadricula: minmax(0, 1fr). */
+        grid-template-columns: minmax(0, 1fr);
+        /* Ajusta la separacion entre elementos: 14px. */
+        gap: 14px;
+        /* Ajusta la altura minima: 0. */
+        min-height: 0;
+        /* Ajusta el relleno inferior: 22px. */
+        padding-bottom: 22px;
+    }
+
+    /* Galeria responsiva de imagenes de ganado. */
+    .galeria-ganado {
+        /* Ajusta el ancho: min(100%, 520px). */
+        width: min(100%, 520px);
+        /* Ajusta el relleno superior: 0. */
+        padding-top: 0;
+    }
+
+    .catalogo {
+        /* Ajusta las columnas de la cuadricula: minmax(0, 1fr). */
+        grid-template-columns: minmax(0, 1fr);
+        /* Ajusta la separacion entre elementos: 8px. */
+        gap: 8px;
+        /* Ajusta el margen superior: 12px. */
+        margin-top: 12px;
+    }
+
+    .texto-catalogo {
+        /* Ajusta el tipo de caja o distribucion: grid. */
+        display: grid;
+        /* Ajusta las columnas de la cuadricula: 1fr 1fr. */
+        grid-template-columns: 1fr 1fr;
+        /* Ajusta la alineacion vertical o transversal: start. */
+        align-items: start;
+        /* Ajusta la separacion entre elementos: 0 20px. */
+        gap: 0 20px;
+    }
+
+    .texto-catalogo h3,
+    .texto-catalogo ul {
+        /* Ajusta la ubicacion horizontal en la cuadricula: 1. */
+        grid-column: 1;
+    }
+
+    .texto-catalogo ul {
+        /* Ajusta la ubicacion vertical en la cuadricula: 2 / span 2. */
+        grid-row: 2 / span 2;
+    }
+
+    .bloque-contacto {
+        /* Ajusta la ubicacion horizontal en la cuadricula: 2. */
+        grid-column: 2;
+        /* Ajusta la ubicacion vertical en la cuadricula: 1 / span 2. */
+        grid-row: 1 / span 2;
+        /* Ajusta el margen superior: 0. */
+        margin-top: 0;
+    }
+
+    .lista-productos {
+        /* Ajusta el relleno superior: 8px. */
+        padding-top: 8px;
+    }
+}
+
+/* Ajustes compactos para telefonos de hasta 520 px. */
+@media (max-width: 520px) {
+    .encabezado {
+        /* Ajusta el relleno interno: 8px 8px 0. */
+        padding: 8px 8px 0;
+    }
+
+    .menu {
+        /* Ajusta la separacion entre elementos: 4px. */
+        gap: 4px;
+        /* Ajusta el relleno interno: 9px 0. */
+        padding: 9px 0;
+    }
+
+    .menu a {
+        /* Ajusta la altura minima: 38px. */
+        min-height: 38px;
+        /* Ajusta el relleno interno: 0 12px. */
+        padding: 0 12px;
+        /* Ajusta el tamaño de la letra: .88rem. */
+        font-size: .88rem;
+    }
+
+    .contenedor {
+        /* Ajusta la altura minima: 106px. */
+        min-height: 106px;
+    }
+
+    /* Marca principal: logo y titulo sobre el encabezado. */
+    .marcado {
+        /* Ajusta la separacion entre elementos: 7px. */
+        gap: 7px;
+        /* Ajusta el relleno interno: 10px. */
+        padding: 10px;
+    }
+
+    /* Subtitulo debajo de la marca principal. */
+
+    .logo {
+        /* Ajusta el ancho: 72px. */
+        width: 72px;
+        /* Ajusta la altura maxima: 66px. */
+        max-height: 66px;
+    }
+
+    .marcado h1 {
+        /* Ajusta el tamaño de la letra: clamp(2.25rem, 12vw, 3rem). */
+        font-size: clamp(2.25rem, 12vw, 3rem);
+    }
+
+    .nombre-marca {
+        /* Ajusta la altura minima: 37px. */
+        min-height: 37px;
+    }
+
+    .contenido {
+        /* Ajusta el relleno derecho: 9px. */
+        padding-right: 9px;
+        /* Ajusta el relleno izquierdo: 9px. */
+        padding-left: 9px;
+    }
+
+    .pagina-secundaria {
+        /* Ajusta el relleno superior: 22px. */
+        padding-top: 22px;
+    }
+
+    .lista-historia,
+    .lista-catalogo {
+        /* Ajusta las columnas de la cuadricula: minmax(0, 1fr). */
+        grid-template-columns: minmax(0, 1fr);
+        /* Ajusta la separacion entre elementos: 14px. */
+        gap: 14px;
+    }
+
+    .tarjeta-historia img,
+    .tarjeta-catalogo img {
+        /* Ajusta la altura: 190px. */
+        height: 190px;
+    }
+
+    .galeria-ganado {
+        /* Ajusta la separacion entre elementos: 10px. */
+        gap: 10px;
+    }
+
+    .tarjeta-ganado {
+        /* Ajusta la altura: 75px. */
+        height: 75px;
+    }
+
+    .texto-catalogo {
+        /* Ajusta las columnas de la cuadricula: minmax(0, 1fr). */
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .texto-catalogo h3,
+    .texto-catalogo ul,
+    .bloque-contacto {
+        /* Ajusta la ubicacion horizontal en la cuadricula: 1. */
+        grid-column: 1;
+    }
+
+    .texto-catalogo ul {
+        /* Ajusta la ubicacion vertical en la cuadricula: auto. */
+        grid-row: auto;
+    }
+
+    .bloque-contacto {
+        /* Ajusta la ubicacion vertical en la cuadricula: auto. */
+        grid-row: auto;
+        /* Ajusta el margen superior: 16px. */
+        margin-top: 16px;
+    }
+
+    .lista-productos {
+        /* Ajusta las columnas de la cuadricula: repeat(2, minmax(0, 1fr)). */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* Ajusta la separacion entre elementos: 10px. */
+        gap: 10px;
+    }
+
+    .tarjeta-producto {
+        /* Ajusta la altura minima: 66px. */
+        min-height: 66px;
+        /* Ajusta el relleno interno: 9px 11px. */
+        padding: 9px 11px;
+    }
+
+    .tarjeta-producto h4 {
+        /* Ajusta el tamaño de la letra: .98rem. */
+        font-size: .98rem;
+    }
+}
+
+/* Respeta la preferencia del usuario para reducir animaciones. */
+@media (prefers-reduced-motion: reduce) {
+    .boton,
+    .mmenu a {
+        /* Ajusta la animacion del cambio de estado: none. */
+        transition: none;
+    }
+}
+
+/* Estilos propios de la pagina de inicio. */
+.pagina-inicio {
+    /* Ajusta el ancho minimo: 320px. */
+    min-width: 320px;
+    /* Ajusta el color: #242824. */
+    color: #242824;
+    /* Ajusta el fondo: #f7f7f4. */
+    background: #f7f7f4;
+}
+
+/* Espaciado del encabezado dentro de la pagina de inicio. */
+.pagina-inicio .encabezado {
+    /* Ajusta el relleno interno: 10px 10px 0. */
+    padding: 10px 10px 0;
+}
+
+/* Altura del contenedor principal de la pagina de inicio. */
+.pagina-inicio .contenedor {
+    /* Ajusta la altura minima: 146px. */
+    min-height: 146px;
+}
+
+/* Marca enlazada situada dentro del encabezado de inicio. */
+.pagina-inicio .marca {
+    /* Ajusta el color: inherit. */
+    color: inherit;
+    /* Ajusta la decoracion del texto: none. */
+    text-decoration: none;
+}
+
+/* Marca compacta reutilizada en encabezados y pies. */
+.pie-marca {
+    /* Ajusta el tipo de caja o distribucion: inline-flex. */
+    display: inline-flex;
+    /* Ajusta el crecimiento y encogimiento flexible: 0 0 auto. */
+    flex: 0 0 auto;
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la separacion entre elementos: 9px. */
+    gap: 9px;
+    /* Ajusta el color: var(--color-green-dark). */
+    color: var(--color-green-dark);
+    /* Ajusta el grosor de la letra: 800. */
+    font-weight: 800;
+    /* Ajusta la separacion entre letras: .04em. */
+    letter-spacing: .04em;
+    /* Ajusta la decoracion del texto: none. */
+    text-decoration: none;
+}
+
+/* Imagen de la marca en la cabecera de inicio. */
+.inicio-marca img {
+    /* Ajusta el ancho: 42px. */
+    width: 42px;
+    /* Ajusta la altura: 42px. */
+    height: 42px;
+    /* Ajusta como se ajusta la imagen: contain. */
+    object-fit: contain;
+}
+
+/* Contornos visibles al navegar con teclado en la pagina de inicio. */
+/* Contornos visibles para los elementos interactivos de inicio. */
+.inicio-boton:focus-visible,
+.inicio-destacado:focus-visible,
+.inicio-producto:focus-visible,
+.inicio-pie a:focus-visible {
+    /* Ajusta el contorno externo: 3px solid #a9cb9d. */
+    outline: 3px solid #a9cb9d;
+    /* Ajusta la separacion del contorno: 3px. */
+    outline-offset: 3px;
+}
+
+/* Hero principal de la pagina de inicio. */
+.inicio-hero {
+    /* Ajusta el posicionamiento: relative. */
+    position: relative;
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta la altura minima: clamp(330px, 38vw, 470px). */
+    min-height: clamp(330px, 38vw, 470px);
+    /* Ajusta la alineacion de los elementos: center. */
+    place-items: center;
+    /* Ajusta como se muestran los desbordes: hidden. */
+    overflow: hidden;
+    /* Ajusta el aislamiento de la capa: isolate. */
+    isolation: isolate;
+    /* Ajusta como se ajusta la imagen: contain. */
+    object-fit: contain;
+    /* Ajusta el fondo: #f9fcfa. */
+    background: #f9fcfa;
+}
+
+/* Fondo, superposiciones y contenido central del hero. */
+/* Imagen de fondo adaptable del hero principal. */
+.inicio-hero-fondo {
+    /* Ajusta el tipo de caja o distribucion: block. */
+    display: block;
+    /* Ajusta el ancho: 100%. */
+    width: 100%;
+    /* Ajusta el ancho maximo: 1100px. */
+    max-width: 1100px;
+    /* Ajusta la altura: auto. */
+    height: auto;
+    /* Ajusta los margenes horizontales: auto. */
+    margin-inline: auto;
+    /* Ajusta como se ajusta la imagen: contain. */
+    object-fit: contain;
+}
+
+/* Imagen absoluta usada como fondo del catalogo. */
+/* Posicionamiento del fondo dentro de la seccion de catalogo. */
+.catalogo-fondo {
+    /* Ajusta el posicionamiento: absolute. */
+    position: absolute;
+    /* Ajusta las distancias desde los cuatro bordes: 0. */
+    inset: 0;
+    /* Ajusta el nivel de superposicion: -2. */
+    z-index: -2;
+    /* Ajusta el ancho: 100%. */
+    width: 100%;
+    /* Ajusta la altura: 100%. */
+    height: 100%;
+    /* Ajusta como se ajusta la imagen: cover. */
+    object-fit: cover;
+}
+
+/* Superposicion desactivada en el hero principal. */
+.inicio-hero::before {
+    /* Ajusta el fondo: transparent. */
+    background: transparent;
+}
+/* Superposicion oscura sobre el fondo del catalogo. */
+/* Gradiente aplicado sobre la imagen del catalogo. */
+.inicio-catalogo::before {
+    /* Ajusta el posicionamiento: absolute. */
+    position: absolute;
+    /* Ajusta las distancias desde los cuatro bordes: 0. */
+    inset: 0;
+    /* Ajusta el nivel de superposicion: -1. */
+    z-index: -1;
+    /* Ajusta el contenido generado: "". */
+    content: "";
+    /* Ajusta el fondo: linear-gradient(90deg, rgb(13 23 16 / 76%), rgb(17 24 18 / 48%) 58%, rgb(22 28 20 / 35%)). */
+    background: linear-gradient(90deg, rgb(13 23 16 / 76%), rgb(17 24 18 / 48%) 58%, rgb(22 28 20 / 35%));
+}
+
+.inicio-hero-contenido {
+    /* Ajusta el ancho: min(100%, 850px). */
+    width: min(100%, 850px);
+    /* Ajusta el relleno interno: 52px 24px 60px. */
+    padding: 52px 24px 60px;
+    /* Ajusta el color: #fff. */
+    color: #fff;
+    /* Ajusta la alineacion del texto: center. */
+    text-align: center;
+}
+
+/* Etiqueta superior usada en los encabezados destacados. */
+.inicio-ceja {
+    /* Ajusta los margenes externos: 0 0 12px. */
+    margin: 0 0 12px;
+    /* Ajusta el color: #d3e2cd. */
+    color: #d3e2cd;
+    /* Ajusta el tamaño de la letra: .82rem. */
+    font-size: .82rem;
+    /* Ajusta el grosor de la letra: 700. */
+    font-weight: 700;
+    /* Ajusta la separacion entre letras: .16em. */
+    letter-spacing: .16em;
+    /* Ajusta la transformacion de mayusculas o minusculas: uppercase. */
+    text-transform: uppercase;
+}
+
+/* Titular principal del hero de inicio. */
+.inicio-hero h2 {
+    /* Ajusta el ancho maximo: 780px. */
+    max-width: 780px;
+    /* Ajusta los margenes externos: 0 auto. */
+    margin: 0 auto;
+    /* Ajusta el tamaño de la letra: clamp(2.1rem, 5vw, 3.8rem). */
+    font-size: clamp(2.1rem, 5vw, 3.8rem);
+    /* Ajusta la altura de cada linea: 1.08. */
+    line-height: 1.08;
+    /* Ajusta el ajuste automatico del texto: balance. */
+    text-wrap: balance;
+    /* Ajusta la sombra del texto: 0 2px 10px rgb(0 0 0 / 30%). */
+    text-shadow: 0 2px 10px rgb(0 0 0 / 30%);
+}
+
+/* Parrafo descriptivo del hero principal. */
+.inicio-hero-contenido > p:not(.inicio-ceja) {
+    /* Ajusta el ancho maximo: 660px. */
+    max-width: 660px;
+    /* Ajusta los margenes externos: 18px auto 0. */
+    margin: 18px auto 0;
+    /* Ajusta el color: rgb(255 255 255 / 90%). */
+    color: rgb(255 255 255 / 90%);
+    /* Ajusta el tamaño de la letra: clamp(1rem, 1.6vw, 1.12rem). */
+    font-size: clamp(1rem, 1.6vw, 1.12rem);
+    /* Ajusta la altura de cada linea: 1.6. */
+    line-height: 1.6;
+}
+
+/* Contenedor de botones principales del hero. */
+.inicio-acciones {
+    /* Ajusta el tipo de caja o distribucion: flex. */
+    display: flex;
+    /* Ajusta si los elementos flexibles pueden pasar de linea: wrap. */
+    flex-wrap: wrap;
+    /* Ajusta la distribucion horizontal o principal: center. */
+    justify-content: center;
+    /* Ajusta la separacion entre elementos: 12px. */
+    gap: 12px;
+    /* Ajusta el margen superior: 25px. */
+    margin-top: 25px;
+}
+
+/* Botones visuales del hero y sus variantes. */
+.inicio-boton {
+    /* Ajusta el tipo de caja o distribucion: inline-flex. */
+    display: inline-flex;
+    /* Ajusta la altura minima: 42px. */
+    min-height: 42px;
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la distribucion horizontal o principal: center. */
+    justify-content: center;
+    /* Ajusta el relleno interno: 0 20px. */
+    padding: 0 20px;
+    /* Ajusta los bordes: 1px solid transparent. */
+    border: 1px solid transparent;
+    /* Ajusta el radio de las esquinas: 999px. */
+    border-radius: 999px;
+    /* Ajusta el tamaño de la letra: .82rem. */
+    font-size: .82rem;
+    /* Ajusta el grosor de la letra: 700. */
+    font-weight: 700;
+    /* Ajusta la alineacion del texto: center. */
+    text-align: center;
+    /* Ajusta la decoracion del texto: none. */
+    text-decoration: none;
+    /* Ajusta la animacion del cambio de estado: transform .18s ease, background-color .18s ease, box-shadow .18s ease. */
+    transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+/* Elevacion y sombra al pasar el cursor por los botones. */
+.inicio-boton:hover {
+    /* Ajusta la transformacion visual: translateY(-2px). */
+    transform: translateY(-2px);
+    /* Ajusta la sombra: 0 5px 14px rgb(0 0 0 / 20%). */
+    box-shadow: 0 5px 14px rgb(0 0 0 / 20%);
+}
+
+/* Variante verde del boton principal. */
+.inicio-boton-principal {
+    /* Ajusta el fondo: var(--color-green). */
+    background: var(--color-green);
+    /* Ajusta el color: #fff. */
+    color: #fff;
+}
+
+/* Estado hover del boton principal verde. */
+.inicio-boton-principal:hover {
+    /* Ajusta el fondo: var(--color-green-dark). */
+    background: var(--color-green-dark);
+}
+
+/* Variante clara usada sobre fondos oscuros. */
+.inicio-boton-claro {
+    /* Ajusta el color del borde: rgb(255 255 255 / 76%). */
+    border-color: rgb(255 255 255 / 76%);
+    /* Ajusta el fondo: rgb(255 255 255 / 94%). */
+    background: rgb(255 255 255 / 94%);
+    /* Ajusta el color: #354336. */
+    color: #354336;
+}
+
+/* Cuadricula de accesos destacados. */
+.inicio-destacados {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta el ancho: min(100%, 1080px). */
+    width: min(100%, 1080px);
+    /* Ajusta las columnas de la cuadricula: repeat(4, minmax(0, 1fr)). */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* Ajusta la separacion entre elementos: 16px. */
+    gap: 16px;
+    /* Ajusta los margenes externos: -1px auto 0. */
+    margin: -1px auto 0;
+    /* Ajusta el relleno interno: 34px 22px 40px. */
+    padding: 34px 22px 40px;
+}
+
+/* Presentacion de servicios con texto e imagenes. */
+.inicio-servicios {
+    /* Ajusta el ancho: min(calc(100% - 44px), 1080px). */
+    width: min(calc(100% - 44px), 1080px);
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la separacion entre elementos: 28px. */
+    gap: 28px;
+    /* Ajusta la altura minima: 0. */
+    min-height: 0;
+    /* Ajusta los margenes externos: 0 auto. */
+    margin: 0 auto;
+    /* Ajusta el relleno interno: 18px 0 42px. */
+    padding: 18px 0 42px;
+}
+
+/* Titular destacado dentro de la seccion de servicios. */
+.inicio-servicios .texto-nosotros h2 {
+    /* Ajusta el ancho maximo: 560px. */
+    max-width: 560px;
+    /* Ajusta el color: #29352a. */
+    color: #29352a;
+    /* Ajusta el tamaño de la letra: clamp(1.7rem, 3.2vw, 2.45rem). */
+    font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+    /* Ajusta el grosor de la letra: 700. */
+    font-weight: 700;
+    /* Ajusta la altura de cada linea: 1.12. */
+    line-height: 1.12;
+}
+
+/* Etiqueta verde dentro de la seccion de servicios. */
+.inicio-servicios .texto-nosotros .inicio-ceja {
+    /* Ajusta el margen inferior: 8px. */
+    margin-bottom: 8px;
+    /* Ajusta el color: var(--color-green-dark). */
+    color: var(--color-green-dark);
+    /* Ajusta el tamaño de la letra: .78rem. */
+    font-size: .78rem;
+}
+
+/* Parrafo final de la presentacion de servicios. */
+.inicio-servicios .texto-nosotros > p:last-child {
+    /* Ajusta el ancho maximo: 560px. */
+    max-width: 560px;
+    /* Ajusta el color: #5d645b. */
+    color: #5d645b;
+    /* Ajusta la altura de cada linea: 1.65. */
+    line-height: 1.65;
+}
+
+/* Galeria adaptada dentro de la seccion de servicios. */
+.inicio-servicios .galeria-ganado {
+    /* Ajusta las columnas de la cuadricula: repeat(2, minmax(0, 1fr)). */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Ajusta la separacion entre elementos: 14px. */
+    gap: 14px;
+    /* Ajusta el relleno superior: 0. */
+    padding-top: 0;
+}
+
+/* Tarjetas mas altas dentro de la galeria de servicios. */
+.inicio-servicios .tarjeta-ganado {
+    /* Ajusta la altura: clamp(130px, 17vw, 190px). */
+    height: clamp(130px, 17vw, 190px);
+    /* Ajusta el radio de las esquinas: 14px. */
+    border-radius: 14px;
+}
+
+/* Tarjetas individuales de accesos destacados. */
+/* Variante verde de las tarjetas destacadas. */
+.inicio-2{
+    /* Ajusta la altura minima: 158px. */
+    min-height: 158px;
+    /* Ajusta el relleno interno: 18px 16px. */
+    padding: 18px 16px;
+    /* Ajusta los bordes: 1px solid rgb(71 126 58 / 30%). */
+    border: 1px solid rgb(71 126 58 / 30%);
+    /* Ajusta el radio de las esquinas: 14px. */
+    border-radius: 14px;
+    /* Ajusta el fondo: #fff. */
+    background: #fff;
+    /* Ajusta el color de fondo: rgb(147, 245, 149). */
+    background-color: rgb(147, 245, 149);
+    /* Ajusta el color: inherit. */
+    color: inherit;
+    /* Ajusta la alineacion del texto: center. */
+    text-align: center;
+    /* Ajusta la decoracion del texto: none. */
+    text-decoration: none;
+    /* Ajusta la sombra: 0 4px 14px rgb(28 43 27 / 7%). */
+    box-shadow: 0 4px 14px rgb(28 43 27 / 7%);
+    /* Ajusta la animacion del cambio de estado: transform .18s ease, border-color .18s ease, box-shadow .18s ease. */
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+/* Variante principal reutilizada por los accesos destacados. */
+/* Tarjeta principal reutilizada para cada acceso destacado. */
+.inicio-destacado {
+    /* Ajusta la altura minima: 158px. */
+    min-height: 158px;
+    /* Ajusta el relleno interno: 18px 16px. */
+    padding: 18px 16px;
+    /* Ajusta los bordes: 1px solid rgb(71 126 58 / 30%). */
+    border: 1px solid rgb(71 126 58 / 30%);
+    /* Ajusta el radio de las esquinas: 14px. */
+    border-radius: 14px;
+    /* Ajusta el fondo: #fff. */
+    background: #fff;
+    /* Ajusta el color de fondo: rgb(241, 156, 156). */
+    background-color: rgb(241, 156, 156);
+    /* Ajusta el color: inherit. */
+    color: inherit;
+    /* Ajusta la alineacion del texto: center. */
+    text-align: center;
+    /* Ajusta la decoracion del texto: none. */
+    text-decoration: none;
+    /* Ajusta la sombra: 0 4px 14px rgb(28 43 27 / 7%). */
+    box-shadow: 0 4px 14px rgb(28 43 27 / 7%);
+    /* Ajusta la animacion del cambio de estado: transform .18s ease, border-color .18s ease, box-shadow .18s ease. */
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+/* Estado interactivo de la variante verde destacada. */
+.inicio-2:hover{
+    /* Ajusta la transformacion visual: translateY(-3px). */
+    transform: translateY(-3px);
+    /* Ajusta el color del borde: var(--color-green). */
+    border-color: var(--color-green);
+    /* Ajusta la sombra: 0 8px 20px rgb(28 43 27 / 12%). */
+    box-shadow: 0 8px 20px rgb(28 43 27 / 12%);
+}
+/* Estado interactivo de las tarjetas destacadas. */
+.inicio-destacado:hover {
+    /* Ajusta la transformacion visual: translateY(-3px). */
+    transform: translateY(-3px);
+    /* Ajusta el color del borde: var(--color-green). */
+    border-color: var(--color-green);
+    /* Ajusta la sombra: 0 8px 20px rgb(28 43 27 / 12%). */
+    box-shadow: 0 8px 20px rgb(28 43 27 / 12%);
+}
+
+/* Icono pequeno de cada tarjeta destacada. */
+.destacado-icono {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta el ancho: 42px. */
+    width: 42px;
+    /* Ajusta la altura: 42px. */
+    height: 42px;
+    /* Ajusta la alineacion de los elementos: center. */
+    place-items: center;
+    /* Ajusta los margenes externos: 0 auto 10px. */
+    margin: 0 auto 10px;
+    /* Ajusta los bordes: 1px solid rgb(71 126 58 / 48%). */
+    border: 1px solid rgb(71 126 58 / 48%);
+    /* Ajusta el radio de las esquinas: 12px. */
+    border-radius: 12px;
+    /* Ajusta el color: var(--color-green-dark). */
+    color: var(--color-green-dark);
+    /* Ajusta el tamaño de la letra: .76rem. */
+    font-size: .76rem;
+    /* Ajusta el grosor de la letra: 800. */
+    font-weight: 800;
+}
+/* Titulo dentro de la variante verde destacada. */
+.inicio-2 h2{
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el color: #344735. */
+    color: #344735;
+    /* Ajusta el tamaño de la letra: .94rem. */
+    font-size: .94rem;
+}
+/* Titulo dentro de cada tarjeta destacada. */
+.inicio-destacado h2 {
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el color: #344735. */
+    color: #344735;
+    /* Ajusta el tamaño de la letra: .94rem. */
+    font-size: .94rem;
+}
+/* Texto descriptivo de la variante verde destacada. */
+.inicio-2 p{
+    /* Ajusta los margenes externos: 7px 0 0. */
+    margin: 7px 0 0;
+    /* Ajusta el color: #666d64. */
+    color: #666d64;
+    /* Ajusta el tamaño de la letra: .8rem. */
+    font-size: .8rem;
+    /* Ajusta la altura de cada linea: 1.45. */
+    line-height: 1.45;
+}
+/* Texto descriptivo de cada tarjeta destacada. */
+.inicio-destacado p {
+    /* Ajusta los margenes externos: 7px 0 0. */
+    margin: 7px 0 0;
+    /* Ajusta el color: #666d64. */
+    color: #666d64;
+    /* Ajusta el tamaño de la letra: .8rem. */
+    font-size: .8rem;
+    /* Ajusta la altura de cada linea: 1.45. */
+    line-height: 1.45;
+}
+
+/* Seccion informativa con fondo de catalogo. */
+.inicio-catalogo {
+    /* Ajusta el posicionamiento: relative. */
+    position: relative;
+    /* Ajusta la altura minima: 270px. */
+    min-height: 270px;
+    /* Ajusta como se muestran los desbordes: hidden. */
+    overflow: hidden;
+    /* Ajusta el aislamiento de la capa: isolate. */
+    isolation: isolate;
+    /* Ajusta el fondo: #4a5146. */
+    background: #4a5146;
+}
+
+.catalogo-fondo {
+    /* Ajusta el punto de recorte de la imagen: center 35%. */
+    object-position: center 35%;
+}
+
+.inicio-catalogo::before {
+    /* Ajusta el fondo: linear-gradient(90deg, rgb(21 26 21 / 80%), rgb(25 31 25 / 58%) 56%, rgb(20 26 19 / 45%)). */
+    background: linear-gradient(90deg, rgb(21 26 21 / 80%), rgb(25 31 25 / 58%) 56%, rgb(20 26 19 / 45%));
+}
+
+/* Contenido dividido entre introduccion y lista de catalogo. */
+.catalogo-contenido {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta el ancho: min(100%, 1180px). */
+    width: min(100%, 1180px);
+    /* Ajusta la altura minima: 270px. */
+    min-height: 270px;
+    /* Ajusta las columnas de la cuadricula: minmax(240px, .8fr) minmax(0, 1.5fr). */
+    grid-template-columns: minmax(240px, .8fr) minmax(0, 1.5fr);
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la separacion entre elementos: 30px. */
+    gap: 30px;
+    /* Ajusta los margenes externos: 0 auto. */
+    margin: 0 auto;
+    /* Ajusta el relleno interno: 34px 24px. */
+    padding: 34px 24px;
+}
+
+/* Introduccion textual de la seccion de catalogo. */
+.catalogo-intro {
+    /* Ajusta el color: #fff. */
+    color: #fff;
+}
+
+/* Separacion de la etiqueta dentro del catalogo. */
+.catalogo-intro .inicio-ceja {
+    /* Ajusta el margen inferior: 8px. */
+    margin-bottom: 8px;
+}
+
+/* Titular principal del bloque de catalogo. */
+.catalogo-intro h2 {
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el tamaño de la letra: clamp(1.45rem, 2.4vw, 2rem). */
+    font-size: clamp(1.45rem, 2.4vw, 2rem);
+    /* Ajusta la altura de cada linea: 1.2. */
+    line-height: 1.2;
+    /* Ajusta la transformacion de mayusculas o minusculas: uppercase. */
+    text-transform: uppercase;
+}
+
+/* Subtitulo secundario del bloque de catalogo. */
+.catalogo-intro h3 {
+    /* Ajusta los margenes externos: 8px 0 0. */
+    margin: 8px 0 0;
+    /* Ajusta el color: #fff. */
+    color: #fff;
+    /* Ajusta el tamaño de la letra: 1.05rem. */
+    font-size: 1.05rem;
+}
+
+/* Parrafo descriptivo dentro del bloque de catalogo. */
+.catalogo-intro > p:not(.inicio-ceja) {
+    /* Ajusta los margenes externos: 6px 0 8px. */
+    margin: 6px 0 8px;
+    /* Ajusta el color: rgb(255 255 255 / 84%). */
+    color: rgb(255 255 255 / 84%);
+    /* Ajusta el tamaño de la letra: .94rem. */
+    font-size: .94rem;
+    /* Ajusta la altura de cada linea: 1.5. */
+    line-height: 1.5;
+}
+
+/* Accesos a acciones dentro del catalogo. */
+.catalogo-acciones {
+    /* Ajusta el tipo de caja o distribucion: flex. */
+    display: flex;
+    /* Ajusta si los elementos flexibles pueden pasar de linea: wrap. */
+    flex-wrap: wrap;
+    /* Ajusta la separacion entre elementos: 10px. */
+    gap: 10px;
+}
+
+/* Lista visual de categorias disponibles. */
+.catalogo-lista {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta las columnas de la cuadricula: repeat(2, minmax(0, 1fr)). */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Ajusta la separacion entre elementos: 5px 12px. */
+    gap: 5px 12px;
+    /* Ajusta los margenes externos: 0 0 16px. */
+    margin: 0 0 16px;
+    /* Ajusta el relleno interno: 0. */
+    padding: 0;
+    /* Ajusta el estilo de la lista: none. */
+    list-style: none;
+    /* Ajusta el color: rgb(255 255 255 / 88%). */
+    color: rgb(255 255 255 / 88%);
+    /* Ajusta el tamaño de la letra: .84rem. */
+    font-size: .84rem;
+}
+
+/* Punto decorativo delante de cada elemento del catalogo. */
+.catalogo-lista li::before {
+    /* Ajusta el tipo de caja o distribucion: inline-block. */
+    display: inline-block;
+    /* Ajusta el ancho: 5px. */
+    width: 5px;
+    /* Ajusta la altura: 5px. */
+    height: 5px;
+    /* Ajusta el margen derecho: 7px. */
+    margin-right: 7px;
+    /* Ajusta el radio de las esquinas: 50%. */
+    border-radius: 50%;
+    /* Ajusta el fondo: #b6d5aa. */
+    background: #b6d5aa;
+    /* Ajusta el contenido generado: "". */
+    content: "";
+}
+
+/* Cuadricula de productos mostrados en la pagina de inicio. */
+.inicio-productos {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta las columnas de la cuadricula: repeat(4, minmax(0, 1fr)). */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* Ajusta la separacion entre elementos: 12px. */
+    gap: 12px;
+}
+
+/* Tarjetas de productos con imagen y nombre. */
+/* Variante verde de las tarjetas de producto de inicio. */
+.inicio-1{
+       /* Ajusta el tipo de caja o distribucion: grid. */
+       display: grid;
+    /* Ajusta las columnas de la cuadricula: repeat(4, minmax(0, 1fr)). */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* Ajusta la separacion entre elementos: 12px. */
+    gap: 12px;
+}
+.inicio-1{
+      /* Ajusta el tipo de caja o distribucion: flex. */
+      display: flex;
+    /* Ajusta el ancho minimo: 0. */
+    min-width: 0;
+    /* Ajusta la altura minima: 176px. */
+    min-height: 176px;
+    /* Ajusta la direccion del contenido flexible: column. */
+    flex-direction: column;
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la distribucion horizontal o principal: center. */
+    justify-content: center;
+    /* Ajusta la separacion entre elementos: 10px. */
+    gap: 10px;
+    /* Ajusta el relleno interno: 12px. */
+    padding: 12px;
+    /* Ajusta los bordes: 1px solid rgb(71 126 58 / 36%). */
+    border: 1px solid rgb(71 126 58 / 36%);
+    /* Ajusta el radio de las esquinas: 12px. */
+    border-radius: 12px;
+    /* Ajusta el fondo: #fff. */
+    background: #fff;
+    /* Ajusta el color de fondo: rgb(153, 244, 164). */
+    background-color: rgb(153, 244, 164);
+    /* Ajusta el color: #303830. */
+    color: #303830;
+    /* Ajusta el tamaño de la letra: .78rem. */
+    font-size: .78rem;
+    /* Ajusta el grosor de la letra: 900. */
+    font-weight: 900;
+    /* Ajusta la alineacion del texto: center. */
+    text-align: center;
+    /* Ajusta la decoracion del texto: none. */
+    text-decoration: none;
+    /* Ajusta la transformacion de mayusculas o minusculas: uppercase. */
+    text-transform: uppercase;
+    /* Ajusta la animacion del cambio de estado: transform .18s ease, box-shadow .18s ease. */
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+/* Variante principal de las tarjetas de productos. */
+.inicio-producto {
+    /* Ajusta el tipo de caja o distribucion: flex. */
+    display: flex;
+    /* Ajusta el ancho minimo: 0. */
+    min-width: 0;
+    /* Ajusta la altura minima: 176px. */
+    min-height: 176px;
+    /* Ajusta la direccion del contenido flexible: column. */
+    flex-direction: column;
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la distribucion horizontal o principal: center. */
+    justify-content: center;
+    /* Ajusta la separacion entre elementos: 10px. */
+    gap: 10px;
+    /* Ajusta el relleno interno: 12px. */
+    padding: 12px;
+    /* Ajusta los bordes: 1px solid rgb(71 126 58 / 36%). */
+    border: 1px solid rgb(71 126 58 / 36%);
+    /* Ajusta el radio de las esquinas: 12px. */
+    border-radius: 12px;
+    /* Ajusta el fondo: #fff. */
+    background: #fff;
+    /* Ajusta el color de fondo: rgb(244, 153, 153). */
+    background-color: rgb(244, 153, 153);
+    /* Ajusta el color: #303830. */
+    color: #303830;
+    /* Ajusta el tamaño de la letra: .78rem. */
+    font-size: .78rem;
+    /* Ajusta el grosor de la letra: 900. */
+    font-weight: 900;
+    /* Ajusta la alineacion del texto: center. */
+    text-align: center;
+    /* Ajusta la decoracion del texto: none. */
+    text-decoration: none;
+    /* Ajusta la transformacion de mayusculas o minusculas: uppercase. */
+    text-transform: uppercase;
+    /* Ajusta la animacion del cambio de estado: transform .18s ease, box-shadow .18s ease. */
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+/* Elevacion al pasar el cursor por una tarjeta de producto. */
+.inicio-producto:hover {
+    /* Ajusta la transformacion visual: translateY(-3px). */
+    transform: translateY(-3px);
+    /* Ajusta la sombra: 0 8px 20px rgb(0 0 0 / 24%). */
+    box-shadow: 0 8px 20px rgb(0 0 0 / 24%);
+}
+/* Elevacion al pasar el cursor por la variante verde de producto. */
+.inicio-1:hover{
+    /* Ajusta la transformacion visual: translateY(-3px). */
+    transform: translateY(-3px);
+    /* Ajusta la sombra: 0 8px 20px rgb(0 0 0 / 24%). */
+    box-shadow: 0 8px 20px rgb(0 0 0 / 24%);
+}
+/* Imagen circular de la variante verde de producto. */
+.inicio-1 img{
+        /* Ajusta el ancho: 48px. */
+        width: 48px;
+    /* Ajusta la altura: 48px. */
+    height: 48px;
+    /* Ajusta el radio de las esquinas: 50%. */
+    border-radius: 50%;
+    /* Ajusta como se ajusta la imagen: cover. */
+    object-fit: cover;
+}
+/* Imagen circular dentro de cada tarjeta de producto. */
+.inicio-producto img {
+    /* Ajusta el ancho: 48px. */
+    width: 48px;
+    /* Ajusta la altura: 48px. */
+    height: 48px;
+    /* Ajusta el radio de las esquinas: 50%. */
+    border-radius: 50%;
+    /* Ajusta como se ajusta la imagen: cover. */
+    object-fit: cover;
+}
+
+/* Pie de pagina especifico de la pagina de inicio. */
+.inicio-pie {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta las columnas de la cuadricula: auto 1fr auto. */
+    grid-template-columns: auto 1fr auto;
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la separacion entre elementos: 12px 24px. */
+    gap: 12px 24px;
+    /* Ajusta el relleno interno: 24px max(24px, calc((100% - 1132px) / 2)). */
+    padding: 24px max(24px, calc((100% - 1132px) / 2));
+    /* Ajusta el fondo: #171a18. */
+    background: #171a18;
+    /* Ajusta el color: rgb(255 255 255 / 74%). */
+    color: rgb(255 255 255 / 74%);
+    /* Ajusta el tamaño de la letra: .78rem. */
+    font-size: .78rem;
+}
+
+/* Marca clara usada dentro del pie de pagina. */
+.pie-marca {
+    /* Ajusta el color: #fff. */
+    color: #fff;
+}
+
+/* Logotipo dentro del pie de pagina. */
+.pie-marca img {
+    /* Ajusta el ancho: 36px. */
+    width: 36px;
+    /* Ajusta la altura: 36px. */
+    height: 36px;
+    /* Ajusta como se ajusta la imagen: contain. */
+    object-fit: contain;
+}
+
+/* Texto asociado al logotipo del pie de pagina. */
+.pie-marca span {
+    /* Ajusta el color: #f2f2ee. */
+    color: #f2f2ee;
+}
+
+/* Texto legal o descriptivo del pie de pagina. */
+.inicio-pie > p {
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+}
+
+/* Navegacion secundaria dentro del pie de pagina. */
+.inicio-pie nav {
+    /* Ajusta el tipo de caja o distribucion: flex. */
+    display: flex;
+    /* Ajusta si los elementos flexibles pueden pasar de linea: wrap. */
+    flex-wrap: wrap;
+    /* Ajusta la separacion entre elementos: 14px. */
+    gap: 14px;
+}
+
+/* Enlaces visibles dentro de la navegacion del pie. */
+.inicio-pie nav a {
+    /* Ajusta el color: rgb(255 255 255 / 82%). */
+    color: rgb(255 255 255 / 82%);
+    /* Ajusta la decoracion del texto: none. */
+    text-decoration: none;
+}
+
+/* Cambio de color al pasar el cursor por los enlaces del pie. */
+.inicio-pie nav a:hover {
+    /* Ajusta el color: #c9e0be. */
+    color: #c9e0be;
+}
+
+/* Linea inferior con derechos o informacion secundaria. */
+.inicio-pie small {
+    /* Ajusta la ubicacion horizontal en la cuadricula: 1 / -1. */
+    grid-column: 1 / -1;
+    /* Ajusta el relleno superior: 12px. */
+    padding-top: 12px;
+    /* Ajusta el borde superior: 1px solid rgb(255 255 255 / 14%). */
+    border-top: 1px solid rgb(255 255 255 / 14%);
+    /* Ajusta el color: rgb(255 255 255 / 60%). */
+    color: rgb(255 255 255 / 60%);
+    /* Ajusta la alineacion del texto: center. */
+    text-align: center;
+}
+
+/* Adaptacion responsiva de la pagina de inicio. */
+@media (max-width: 760px) {
+    .pagina-inicio .encabezado {
+        /* Ajusta el relleno interno: 8px 8px 0. */
+        padding: 8px 8px 0;
+    }
+
+    .pagina-inicio .contenedor {
+        /* Ajusta la altura minima: 124px. */
+        min-height: 124px;
+    }
+
+    .inicio-destacados {
+        /* Ajusta las columnas de la cuadricula: repeat(2, minmax(0, 1fr)). */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* Ajusta el relleno interno: 26px 16px 30px. */
+        padding: 26px 16px 30px;
+    }
+
+    .inicio-servicios {
+        /* Ajusta el ancho: min(calc(100% - 32px), 520px). */
+        width: min(calc(100% - 32px), 520px);
+        /* Ajusta las columnas de la cuadricula: minmax(0, 1fr). */
+        grid-template-columns: minmax(0, 1fr);
+        /* Ajusta la separacion entre elementos: 18px. */
+        gap: 18px;
+        /* Ajusta el relleno interno: 12px 0 30px. */
+        padding: 12px 0 30px;
+    }
+
+    .inicio-servicios .galeria-ganado {
+        /* Ajusta el ancho: 100%. */
+        width: 100%;
+    }
+
+    .catalogo-contenido {
+        /* Ajusta las columnas de la cuadricula: minmax(0, 1fr). */
+        grid-template-columns: minmax(0, 1fr);
+        /* Ajusta la separacion entre elementos: 24px. */
+        gap: 24px;
+    }
+
+    .catalogo-intro {
+        /* Ajusta la alineacion del texto: center. */
+        text-align: center;
+    }
+
+    .inicio-pie {
+        /* Ajusta las columnas de la cuadricula: 1fr. */
+        grid-template-columns: 1fr;
+        /* Ajusta el ajuste justify-items: center. */
+        justify-items: center;
+        /* Ajusta el relleno interno: 24px 16px. */
+        padding: 24px 16px;
+        /* Ajusta la alineacion del texto: center. */
+        text-align: center;
+    }
+}
+
+    .inicio-acciones {
+        /* Ajusta la direccion del contenido flexible: column. */
+        flex-direction: column;
+        /* Ajusta la alineacion vertical o transversal: stretch. */
+        align-items: stretch;
+        /* Ajusta el ancho: min(100%, 300px). */
+        width: min(100%, 300px);
+        /* Ajusta el margen derecho: auto. */
+        margin-right: auto;
+        /* Ajusta el margen izquierdo: auto. */
+        margin-left: auto;
+    }
+
+    .inicio-destacados {
+        /* Ajusta la separacion entre elementos: 10px. */
+        gap: 10px;
+        /* Ajusta el relleno interno: 22px 12px 26px. */
+        padding: 22px 12px 26px;
+    }
+
+    .inicio-servicios {
+        /* Ajusta el ancho: calc(100% - 24px). */
+        width: calc(100% - 24px);
+    }
+
+    .inicio-destacado {
+        /* Ajusta la altura minima: 150px. */
+        min-height: 150px;
+        /* Ajusta el relleno interno: 14px 10px. */
+        padding: 14px 10px;
+    }
+
+    .inicio-productos {
+        /* Ajusta las columnas de la cuadricula: repeat(2, minmax(0, 1fr)). */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalogo-contenido {
+        /* Ajusta el relleno interno: 30px 16px. */
+        padding: 30px 16px;
+    }
+
+
+/* Estilos propios de la pagina de contacto. */
+.pagina-contacto .introduccion {
+    /* Ajusta el ancho maximo: 720px. */
+    max-width: 720px;
+}
+
+/* Cuadricula y tarjetas de metodos de contacto. */
+.lista-contacto {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta las columnas de la cuadricula: repeat(2, minmax(0, 1fr)). */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Ajusta la separacion entre elementos: 18px. */
+    gap: 18px;
+}
+
+.tarjeta-contacto {
+    /* Ajusta el posicionamiento: relative. */
+    position: relative;
+    /* Ajusta la altura minima: 250px. */
+    min-height: 250px;
+    /* Ajusta como se muestran los desbordes: hidden. */
+    overflow: hidden;
+    /* Ajusta el relleno interno: clamp(22px, 4vw, 32px). */
+    padding: clamp(22px, 4vw, 32px);
+    /* Ajusta los bordes: 1px solid rgb(71 126 58 / 16%). */
+    border: 1px solid rgb(71 126 58 / 16%);
+    /* Ajusta el radio de las esquinas: 18px. */
+    border-radius: 18px;
+    /* Ajusta el fondo con los colores escritos en las siguientes líneas. */
+    background:
+        /* Añade un brillo verde cerca de la esquina superior derecha. */
+        radial-gradient(circle at 100% 0, rgb(91 151 75 / 14%), transparent 36%),
+        /* Usa blanco como fondo principal de la tarjeta. */
+        #fff;
+    /* Ajusta la sombra: 0 5px 18px rgb(28 43 27 / 7%). */
+    box-shadow: 0 5px 18px rgb(28 43 27 / 7%);
+    /* Ajusta la animacion del cambio de estado: transform .22s ease, box-shadow .22s ease, border-color .22s ease. */
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+/* Elevacion y realce al pasar el cursor por una tarjeta de contacto. */
+.tarjeta-contacto:hover {
+    /* Ajusta la transformacion visual: translateY(-5px). */
+    transform: translateY(-5px);
+    /* Ajusta el color del borde: rgb(71 126 58 / 42%). */
+    border-color: rgb(71 126 58 / 42%);
+    /* Ajusta la sombra: 0 14px 28px rgb(28 43 27 / 13%). */
+    box-shadow: 0 14px 28px rgb(28 43 27 / 13%);
+}
+
+/* Contenedor responsivo para el mapa embebido. */
+.cuadro{
+    /* Ajusta el ancho: 100%. */
+    width: 100%;
+    /* Ajusta el ancho maximo: 600px. */
+    max-width: 600px;
+    /* Ajusta la altura: 400px. */
+    height: 400px;
+    /* Ajusta los margenes externos: 20px auto. */
+    margin:20px auto;
+    /* Ajusta los bordes: 3px solid #2c3e50. */
+    border: 3px solid #2c3e50;
+    /* Ajusta el radio de las esquinas: 12px. */
+    border-radius: 12px;
+    /* Ajusta como se muestran los desbordes: hidden. */
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) 
+}
+/* Iframe que ocupa todo el contenedor del mapa. */
+.cuadro iframe{
+    /* Ajusta el ancho: 100%. */
+    width: 100%;
+    /* Ajusta la altura: 100%. */
+    height: 100%;
+    /* Ajusta los bordes: 0. */
+    border:0;
+
+}
+
+/* Numeracion decorativa y etiquetas de las tarjetas de contacto. */
+.contacto-numero {
+    /* Ajusta el posicionamiento: absolute. */
+    position: absolute;
+    /* Ajusta la posicion desde arriba: 16px. */
+    top: 16px;
+    /* Ajusta la posicion desde la derecha: 20px. */
+    right: 20px;
+    /* Ajusta el color: rgb(71 126 58 / 13%). */
+    color: rgb(71 126 58 / 13%);
+    /* Ajusta el tamaño de la letra: 3.2rem. */
+    font-size: 3.2rem;
+    /* Ajusta el grosor de la letra: 800. */
+    font-weight: 800;
+    /* Ajusta la altura de cada linea: 1. */
+    line-height: 1;
+}
+
+/* Etiqueta pequena sobre el titulo de cada tarjeta. */
+.contacto-etiqueta {
+    /* Ajusta los margenes externos: 0 0 8px. */
+    margin: 0 0 8px;
+    /* Ajusta el color: var(--color-green-dark). */
+    color: var(--color-green-dark);
+    /* Ajusta el tamaño de la letra: .73rem. */
+    font-size: .73rem;
+    /* Ajusta el grosor de la letra: 800. */
+    font-weight: 800;
+    /* Ajusta la separacion entre letras: .12em. */
+    letter-spacing: .12em;
+    /* Ajusta la transformacion de mayusculas o minusculas: uppercase. */
+    text-transform: uppercase;
+}
+
+/* Titulo principal dentro de la tarjeta de contacto. */
+.tarjeta-contacto h3 {
+    /* Ajusta el posicionamiento: relative. */
+    position: relative;
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el color: #29352a. */
+    color: #29352a;
+    /* Ajusta el tamaño de la letra: clamp(1.25rem, 2.5vw, 1.65rem). */
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+}
+
+/* Descripcion informativa dentro de cada tarjeta de contacto. */
+.tarjeta-contacto > p:not(.contacto-etiqueta) {
+    /* Ajusta el ancho maximo: 340px. */
+    max-width: 340px;
+    /* Ajusta la altura minima: 48px. */
+    min-height: 48px;
+    /* Ajusta los margenes externos: 10px 0 22px. */
+    margin: 10px 0 22px;
+    /* Ajusta el color: #626a60. */
+    color: #626a60;
+    /* Ajusta el tamaño de la letra: .94rem. */
+    font-size: .94rem;
+    /* Ajusta la altura de cada linea: 1.55. */
+    line-height: 1.55;
+}
+
+/* Botones de accion usados en las tarjetas de contacto. */
+.boton-contacto {
+    /* Ajusta el tipo de caja o distribucion: inline-flex. */
+    display: inline-flex;
+    /* Ajusta la altura minima: 42px. */
+    min-height: 42px;
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la distribucion horizontal o principal: center. */
+    justify-content: center;
+    /* Ajusta la separacion entre elementos: 12px. */
+    gap: 12px;
+    /* Ajusta el relleno interno: 0 17px. */
+    padding: 0 17px;
+    /* Ajusta los bordes: 1px solid var(--color-green-dark). */
+    border: 1px solid var(--color-green-dark);
+    /* Ajusta el radio de las esquinas: 999px. */
+    border-radius: 999px;
+    /* Ajusta el fondo: var(--color-green-dark). */
+    background: var(--color-green-dark);
+    /* Ajusta el color: #fff. */
+    color: #fff;
+    /* Ajusta el tamaño de la letra: .85rem. */
+    font-size: .85rem;
+    /* Ajusta el grosor de la letra: 700. */
+    font-weight: 700;
+    /* Ajusta la decoracion del texto: none. */
+    text-decoration: none;
+    /* Ajusta la animacion del cambio de estado: background-color .18s ease, color .18s ease, transform .18s ease. */
+    transition: background-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+/* Elevacion y cambio de fondo al pasar por el boton de contacto. */
+.boton-contacto:hover {
+    /* Ajusta la transformacion visual: translateY(-2px). */
+    transform: translateY(-2px);
+    /* Ajusta el fondo: #355f2d. */
+    background: #355f2d;
+}
+
+/* Contornos visibles para botones y enlaces de servicios. */
+.boton-contacto:focus-visible,
+.enlace-servicio:focus-visible {
+    /* Ajusta el contorno externo: 3px solid #9fc68f. */
+    outline: 3px solid #9fc68f;
+    /* Ajusta la separacion del contorno: 3px. */
+    outline-offset: 3px;
+}
+
+/* Variantes visuales segun el canal de contacto. */
+.tarjeta-contacto-instagram {
+    /* Ajusta el fondo con los colores escritos en las siguientes líneas. */
+    background:
+        /* Añade un brillo rosado cerca de la esquina superior derecha. */
+        radial-gradient(circle at 100% 0, rgb(195 73 97 / 15%), transparent 38%),
+        /* Usa blanco como fondo principal de la tarjeta. */
+        #fff;
+}
+
+/* Fondo con acento azul para la tarjeta de ubicacion. */
+.tarjeta-contacto-ubicacion {
+    /* Ajusta el fondo con los colores escritos en las siguientes líneas. */
+    background:
+        /* Añade un brillo azul cerca de la esquina superior derecha. */
+        radial-gradient(circle at 100% 0, rgb(68 135 160 / 14%), transparent 38%),
+        /* Usa blanco como fondo principal de la tarjeta. */
+        #fff;
+}
+
+/* Presentacion de las tarjetas de servicios. */
+.lista-servicios {
+    /* Ajusta el tipo de caja o distribucion: grid. */
+    display: grid;
+    /* Ajusta las columnas de la cuadricula: repeat(2, minmax(0, 1fr)). */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Ajusta la separacion entre elementos: 22px. */
+    gap: 22px;
+}
+
+.tarjeta-servicio {
+    /* Ajusta como se muestran los desbordes: hidden. */
+    overflow: hidden;
+    /* Ajusta los bordes: 1px solid rgb(71 126 58 / 15%). */
+    border: 1px solid rgb(71 126 58 / 15%);
+    /* Ajusta el radio de las esquinas: 18px. */
+    border-radius: 18px;
+    /* Ajusta el fondo: #fff. */
+    background: #fff;
+    /* Ajusta la sombra: 0 5px 18px rgb(28 43 27 / 8%). */
+    box-shadow: 0 5px 18px rgb(28 43 27 / 8%);
+    /* Ajusta la animacion del cambio de estado: transform .22s ease, box-shadow .22s ease. */
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+/* Elevacion y sombra al pasar el cursor por una tarjeta de servicio. */
+.tarjeta-servicio:hover {
+    /* Ajusta la transformacion visual: translateY(-4px). */
+    transform: translateY(-4px);
+    /* Ajusta la sombra: 0 13px 28px rgb(28 43 27 / 13%). */
+    box-shadow: 0 13px 28px rgb(28 43 27 / 13%);
+}
+
+/* Imagen y efecto visual de cada tarjeta de servicio. */
+.imagen-servicio {
+    /* Ajusta el posicionamiento: relative. */
+    position: relative;
+    /* Ajusta la altura: clamp(190px, 25vw, 270px). */
+    height: clamp(190px, 25vw, 270px);
+    /* Ajusta como se muestran los desbordes: hidden. */
+    overflow: hidden;
+    /* Ajusta el fondo: #dce4d8. */
+    background: #dce4d8;
+}
+
+/* Degradado inferior sobre la imagen del servicio. */
+.imagen-servicio::after {
+    /* Ajusta el posicionamiento: absolute. */
+    position: absolute;
+    /* Ajusta las distancias desde los cuatro bordes: 45% 0 0. */
+    inset: 45% 0 0;
+    /* Ajusta el contenido generado: "". */
+    content: "";
+    /* Ajusta el fondo: linear-gradient(transparent, rgb(0 0 0 / 46%)). */
+    background: linear-gradient(transparent, rgb(0 0 0 / 46%));
+    /* Ajusta si el elemento recibe eventos del puntero: none. */
+    pointer-events: none;
+}
+
+/* Imagen adaptable dentro de la tarjeta de servicio. */
+.imagen-servicio img {
+    /* Ajusta el tipo de caja o distribucion: block. */
+    display: block;
+    /* Ajusta el ancho: 100%. */
+    width: 100%;
+    /* Ajusta la altura: 100%. */
+    height: 100%;
+    /* Ajusta como se ajusta la imagen: cover. */
+    object-fit: cover;
+    /* Ajusta la animacion del cambio de estado: transform .35s ease. */
+    transition: transform .35s ease;
+}
+
+/* Zoom suave al pasar el cursor por la tarjeta de servicio. */
+.tarjeta-servicio:hover .imagen-servicio img {
+    /* Ajusta la transformacion visual: scale(1.04). */
+    transform: scale(1.04);
+}
+
+/* Posicion de recorte aplicada a la imagen bovina. */
+.imagen-servicio-bovinos img {
+    /* Ajusta el punto de recorte de la imagen: center 40%. */
+    object-position: center 40%;
+}
+
+/* Etiqueta situada sobre la imagen del servicio. */
+.etiqueta-servicio {
+    /* Ajusta el posicionamiento: absolute. */
+    position: absolute;
+    /* Ajusta el nivel de superposicion: 1. */
+    z-index: 1;
+    /* Ajusta la posicion desde abajo: 16px. */
+    bottom: 16px;
+    /* Ajusta la posicion desde la izquierda: 18px. */
+    left: 18px;
+    /* Ajusta el color: #fff. */
+    color: #fff;
+    /* Ajusta el tamaño de la letra: .78rem. */
+    font-size: .78rem;
+    /* Ajusta el grosor de la letra: 800. */
+    font-weight: 800;
+    /* Ajusta la separacion entre letras: .12em. */
+    letter-spacing: .12em;
+    /* Ajusta la transformacion de mayusculas o minusculas: uppercase. */
+    text-transform: uppercase;
+}
+
+/* Texto descriptivo de las tarjetas de servicio. */
+.texto-servicio {
+    /* Ajusta el relleno interno: clamp(20px, 3vw, 28px). */
+    padding: clamp(20px, 3vw, 28px);
+}
+
+/* Titulo principal de la tarjeta de servicio. */
+.texto-servicio h3 {
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el color: #29352a. */
+    color: #29352a;
+    /* Ajusta el tamaño de la letra: 1.7rem. */
+    font-size: 1.7rem;
+}
+
+/* Descripcion detallada dentro de la tarjeta de servicio. */
+.texto-servicio > p:not(.contacto-etiqueta) {
+    /* Ajusta la altura minima: 78px. */
+    min-height: 78px;
+    /* Ajusta los margenes externos: 10px 0 18px. */
+    margin: 10px 0 18px;
+    /* Ajusta el color: #626a60. */
+    color: #626a60;
+    /* Ajusta la altura de cada linea: 1.65. */
+    line-height: 1.65;
+}
+
+/* Enlace secundario dentro de las tarjetas de servicio. */
+.enlace-servicio {
+    /* Ajusta el tipo de caja o distribucion: inline-flex. */
+    display: inline-flex;
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la separacion entre elementos: 9px. */
+    gap: 9px;
+    /* Ajusta el color: var(--color-green-dark). */
+    color: var(--color-green-dark);
+    /* Ajusta el tamaño de la letra: .9rem. */
+    font-size: .9rem;
+    /* Ajusta el grosor de la letra: 800. */
+    font-weight: 800;
+    /* Ajusta la decoracion del texto: none. */
+    text-decoration: none;
+}
+
+/* Flecha o icono animado dentro del enlace de servicio. */
+.enlace-servicio span {
+    /* Ajusta la animacion del cambio de estado: transform .18s ease. */
+    transition: transform .18s ease;
+}
+
+/* Desplazamiento horizontal del icono al pasar el cursor. */
+.enlace-servicio:hover span {
+    /* Ajusta la transformacion visual: translateX(4px). */
+    transform: translateX(4px);
+}
+
+/* Bloque final de llamada a la accion para los servicios. */
+.llamada-servicios {
+    /* Ajusta el tipo de caja o distribucion: flex. */
+    display: flex;
+    /* Ajusta la alineacion vertical o transversal: center. */
+    align-items: center;
+    /* Ajusta la distribucion horizontal o principal: space-between. */
+    justify-content: space-between;
+    /* Ajusta la separacion entre elementos: 24px. */
+    gap: 24px;
+    /* Ajusta el margen superior: 24px. */
+    margin-top: 24px;
+    /* Ajusta el relleno interno: clamp(22px, 4vw, 34px). */
+    padding: clamp(22px, 4vw, 34px);
+    /* Ajusta el radio de las esquinas: 18px. */
+    border-radius: 18px;
+    /* Ajusta el fondo: #29372b. */
+    background: #29372b;
+    /* Ajusta el color: #fff. */
+    color: #fff;
+}
+
+/* Etiqueta clara dentro de la llamada final de servicios. */
+.llamada-servicios .contacto-etiqueta {
+    /* Ajusta el color: #c5ddb9. */
+    color: #c5ddb9;
+}
+
+/* Titular principal de la llamada final de servicios. */
+.llamada-servicios h2 {
+    /* Ajusta los margenes externos: 0. */
+    margin: 0;
+    /* Ajusta el tamaño de la letra: clamp(1.25rem, 2.8vw, 1.8rem). */
+    font-size: clamp(1.25rem, 2.8vw, 1.8rem);
+}
+
+/* Boton claro dentro del bloque oscuro de llamada a la accion. */
+.llamada-servicios .boton-contacto {
+    /* Ajusta el crecimiento y encogimiento flexible: 0 0 auto. */
+    flex: 0 0 auto;
+    /* Ajusta el color del borde: #fff. */
+    border-color: #fff;
+    /* Ajusta el fondo: #fff. */
+    background: #fff;
+    /* Ajusta el color: #344735. */
+    color: #344735;
+}
+
+/* Estado hover del boton claro de llamada a la accion. */
+.llamada-servicios .boton-contacto:hover {
+    /* Ajusta el fondo: #e7f0e2. */
+    background: #e7f0e2;
+}

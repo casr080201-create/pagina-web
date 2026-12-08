@@ -1,0 +1,121 @@
+/* Ajustes generales para pantallas de hasta 520 px. */
+@media (max-width: 520px) {
+    .pagina-inicio .contenedor {
+        /* Establece una altura menor para el encabezado. */
+        min-height: 106px;
+    }
+
+    .pagina-inicio .marcado {
+        /* Reduce la separacion entre el logo y el titulo. */
+        gap: 7px;
+        /* Disminuye el espacio interno de la marca. */
+        padding: 10px;
+    }
+
+    .pagina-inicio .logo-marca {
+        /* Reduce el ancho del logotipo en telefonos. */
+        width: 72px;
+        /* Limita la altura maxima del logotipo. */
+        max-height: 66px;
+    }
+
+    .pagina-inicio .marcado h1 {
+        /* Ajusta el tamaño del titulo al ancho de la pantalla. */
+        font-size: clamp(2.25rem, 12vw, 3rem);
+    }
+
+    .pagina-inicio .nombre {
+        /* Reduce la altura de la franja con el nombre de la empresa. */
+        min-height: 37px;
+    }
+
+    .pagina-inicio .menu {
+        /* Disminuye la separacion entre enlaces del menu. */
+        gap: 4px;
+        /* Reduce el relleno vertical del menu. */
+        padding: 9px 0;
+    }
+
+    .pagina-inicio .menu a {
+        /* Disminuye la altura minima de cada opcion. */
+        min-height: 38px;
+        /* Reduce el relleno horizontal de cada opcion. */
+        padding: 0 12px;
+        /* Usa una letra ligeramente mas pequena. */
+        font-size: .88rem;
+    }
+
+    .inicio-hero .inicio-hero-fondo {
+        /* Mantiene una altura visual minima para el fondo del hero. */
+        min-height: 390px;
+    }
+
+    .inicio-hero-contenido {
+        /* Reduce el espacio superior, lateral e inferior del contenido. */
+        padding: 40px 18px;
+    }
+}
+
+/* Ajustes generales para pantallas de hasta 760 px. */
+@media (max-width: 760px) {
+    .lista-servicios,
+    .lista-contacto {
+        /* Presenta las tarjetas en una sola columna. */
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tarjeta-contacto,
+    .inicio-hero-fondo {
+        /* Reduce la altura minima de las tarjetas y del fondo del hero. */
+        min-height: 230px;
+    }
+
+    .texto-servicio > p:not(.contacto-etiqueta) {
+        /* Elimina el espacio fijo reservado para cada descripcion. */
+        min-height: 0;
+    }
+}
+
+/* Ajustes adicionales para telefonos de hasta 520 px. */
+@media (max-width: 520px) {
+    .llamada-servicios {
+        /* Alinea el contenido desde el borde izquierdo. */
+        align-items: flex-start;
+        /* Coloca el texto y el boton uno debajo del otro. */
+        flex-direction: column;
+    }
+
+    .imagen-servicio,
+    .inicio-hero-fondo {
+        /* Fija una altura compacta para estas imagenes. */
+        height: 205px;
+    }
+}
+
+/* Respeta a los usuarios que prefieren menos movimiento. */
+@media (prefers-reduced-motion: reduce) {
+    .pagina-inicio .menu a,
+    .inicio-boton,
+    .inicio-destacado,
+    .inicio-producto,
+    .inicio-hero-fondo {
+        /* Suprime las animaciones y cambios de estado progresivos. */
+        transition: none;
+    }
+
+    .tarjeta-contacto,
+    .boton-contacto,
+    .tarjeta-servicio,
+    .imagen-servicio img,
+    .enlace-servicio span {
+        /* Desactiva por completo las transiciones de estos elementos. */
+        transition: none;
+    }
+
+    .tarjeta-contacto:hover,
+    .tarjeta-servicio:hover,
+    .boton-contacto:hover {
+        /* Evita elevar o mover los elementos al pasar el cursor. */
+        transform: none;
+    }
+}
