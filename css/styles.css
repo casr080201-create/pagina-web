@@ -1,0 +1,1663 @@
+
+* {
+    box-sizing: border-box;
+}
+
+/* Variables y ajustes base de tipografia y renderizado. */
+:root {
+    color-scheme: light;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: #373737;
+    background: #f7f7ef;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    --color-green: #5b974b;
+    --color-green-dark: #477e3a;
+    --color-text: #373737;
+    --color-muted-green: #819c7b;
+    --surface: #ffffff;
+    --card-shadow: 0 2px 5px rgb(0 0 0 / 22%);
+}
+
+/* Configuracion general del documento. */
+body {
+    min-width: 320px;
+    margin: 0;
+    color: rgb(22, 21, 21);
+    background:
+        rgb(240, 243, 237);
+}
+
+/* Contenedor principal del encabezado con imagen de fondo. */
+.contenedor {
+    position: relative;
+    display: grid;
+    min-height: 146px;
+    place-items:center;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 28px 28px;
+    background: #26332b;
+}
+
+.imagen {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 32%;
+    border-radius: inherit;
+}
+
+/* Capa semitransparente sobre la imagen del encabezado. */
+.contenedor::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgb(14 28 19 / 58%), rgb(14 28 19 / 22%) 50%, rgb(25 8 12 / 48%)),
+        linear-gradient(180deg, rgb(0 0 0 / 12%), transparent 55%, rgb(0 0 0 / 24%));
+}
+
+/* Franja tricolor situada al pie del encabezado. */
+.contenedor::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    height: 4px;
+    content: "";
+    background: linear-gradient(90deg, #16834a 0 33.33%, #f5f1e7 33.33% 66.67%, #d91f35 66.67%);
+}
+
+/* Marca principal: logo y titulo sobre el encabezado. */
+.marcado {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border: 1px solid rgb(255 255 255 / 48%);
+    border-radius: 20px;
+    background: rgb(22 35 28 / 48%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+    backdrop-filter: blur(5px);
+}
+
+.logo {
+    display: block;
+    flex: 0 0 auto;
+    width: clamp(88px, 12vw, 124px);
+    max-height: 112px;
+    padding: 7px;
+    border: 2px solid rgb(255 255 255 / 82%);
+    border-radius: 50%;
+    background: #f3f2f2;
+    object-fit: contain;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 28%);
+}
+
+/* Titulo principal mostrado dentro de la marca. */
+.marcado h1 {
+    margin: 0;
+    color: #cc0707;
+    font-size: clamp(2.8rem, 6.6vw, 4.8rem);
+    font-weight: 800;
+    letter-spacing: .015em;
+    line-height: 1;
+    text-shadow: 0 2px 2px rgb(0 0 0 / 42%), 0 5px 14px rgb(0 0 0 / 44%);
+}
+
+/* Subtitulo debajo de la marca principal. */
+.nombre {
+    display: grid;
+    min-height: 45px;
+    place-items: center;
+    border-radius: 28px 28px;
+    border-bottom: 2px solid #d5dfd1;
+    background: rgb(248 248 246 / 88%);
+}
+
+/* Texto secundario con el nombre de la empresa. */
+.nombre p {
+    margin: 0;
+    color: var(--color-text);
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    letter-spacing: .015em;
+}
+
+/* Contenedor que limita el ancho del encabezado. */
+.encabezado {
+    width: min(100%, 1280px);
+    margin: 0 auto;
+    padding: 10px 10px 0;
+}
+
+/* Menu desplegable accesible construido con details y summary. */
+.menu-flechas summary{
+    background:#78B888;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.menu-flechas summary::-webkit-details-marker{display: none;}
+
+/* Lista desplegable del menu secundario. */
+.menu-flechas ul {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 8px;
+    background:rgb(71 126 58 / 18%);
+    border:1px solid #ccc;
+    border-radius: 6px;
+}
+/* Contenedor relativo usado por el desplegable. */
+.desplegable{
+    position: relative;
+    display: inline-block;
+}
+/* Cambio visual al colocar el cursor sobre el menu desplegable. */
+.menu-flechas:hover{
+background:rgb(71 126 58 / 18%);
+}
+
+/* Navegacion principal horizontal. */
+.menu{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgb(71 126 58 / 18%);
+}
+
+/* Estados visuales de los enlaces de navegacion. */
+.menu a {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--color-text);
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+    border-color: rgb(71 126 58 / 30%);
+    background: rgb(91 151 75 / 10%);
+    color: var(--color-green-dark);
+}
+
+.menu a[aria-current="page"] {
+    background: var(--color-green);
+    color: #fff;
+}
+
+.menu a:focus-visible,
+.enlace:focus-visible {
+    outline: 3px solid #9fc68f;
+    outline-offset: 3px;
+}
+
+/* Contenedor general del contenido de las paginas. */
+.contenido {
+    width: min(100%, 1280px);
+    margin: 0 auto;
+    padding: 0 10px 48px;
+}
+
+/* Bloque informativo de la seccion Nosotros. */
+.seccion-nosotros {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 38%);
+    align-items: start;
+    gap: 24px;
+    min-height: 130px;
+    padding: 12px 0 14px;
+}
+
+.texto-nosotros h2,
+.seccion-productos > h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+/* Parrafo explicativo de la seccion Nosotros. */
+.texto-nosotros p {
+    max-width: 740px;
+    margin: 14px 0 0;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+/* Galeria de imagenes de ganado. */
+.galeria-ganado {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    min-width: 0;
+    padding-top: 4px;
+}
+
+/* Tarjeta individual dentro de la galeria. */
+.tarjeta-ganado {
+    position: relative;
+    height: 90px;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgb(67 77 57 / 16%);
+    border-radius: 13px;
+    background: #d6ddc9;
+    box-shadow: var(--card-shadow);
+}
+
+.imagen-ganado {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Posicion del recorte aplicada a las imagenes bovinas. */
+.tarjeta-bovinos .imagen-ganado {
+    object-position: center 35%;
+}
+
+/* Etiqueta descriptiva colocada sobre cada imagen. */
+.tarjeta-ganado figcaption {
+    position: absolute;
+    bottom: 7px;
+    left: 7px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: rgb(255 255 255 / 94%);
+    color: #383838;
+    font-size: .68rem;
+    line-height: 1.1;
+}
+
+/* Catalogo de productos y bloque de contacto lateral. */
+/* Espaciado superior de la seccion de productos. */
+.seccion-productos {
+    padding-top: 0;
+}
+
+/* Reparto lateral del catalogo y el bloque de contacto. */
+.catalogo {
+    display: grid;
+    grid-template-columns: minmax(180px, 23%) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    margin-top: 14px;
+}
+
+/* Titulos y listas informativas del catalogo. */
+.texto-catalogo h3 {
+    margin: 0 0 8px;
+    font-size: 1.16rem;
+    font-weight: 400;
+}
+
+.texto-catalogo ul {
+    margin: 0;
+    padding-left: 42px;
+    font-size: .98rem;
+    line-height: 1.1;
+}
+
+/* Bloque lateral con datos y enlaces de contacto. */
+.bloque-contacto {
+    margin-top: 17px;
+}
+
+.bloque-contacto p {
+    margin: 0 0 14px;
+    font-size: .98rem;
+}
+
+/* Grupo flexible para mostrar los enlaces de redes sociales. */
+.enlaces-redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Botones reutilizables para enlaces de accion. */
+.boton {
+    display: inline-flex;
+    min-width: 84px;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border-radius: 7px;
+    background: var(--color-green);
+    box-shadow: 0 2px 5px rgb(0 0 0 / 26%);
+    color: #fff;
+    font-size: .78rem;
+    text-decoration: none;
+    transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.boton:hover,
+.boton:focus-visible {
+    transform: translateY(-1px);
+    background: var(--color-green-dark);
+    box-shadow: 0 4px 8px rgb(0 0 0 / 22%);
+}
+
+.boton:focus-visible {
+    outline: 3px solid #9fc68f;
+    outline-offset: 3px;
+}
+
+/* Tarjetas compactas de productos principales. */
+.lista-productos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 16px;
+    padding-top: 22px;
+}
+
+.tarjeta-producto {
+    display: flex;
+    min-height: 74px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 14px;
+    border: 1px solid rgb(95 95 95 / 8%);
+    border-radius: 12px;
+    background: rgb(247 247 246 / 78%);
+    box-shadow: var(--card-shadow);
+}
+/* Icono vectorial de cada tarjeta de producto. */
+.icono-producto {
+    width: 31px;
+    height: 31px;
+    margin-bottom: 1px;
+    fill: none;
+    stroke: #888a84;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.1;
+}
+
+/* Nombre mostrado dentro de cada tarjeta de producto. */
+.tarjeta-producto h4 {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+/* Bloque auxiliar de informacion y enlaces. */
+/* Bloque auxiliar de informacion y enlaces. */
+.informacion {
+    font-family: arial,;
+    font-size:30px;
+    text-align: center;
+}
+/* Enlaces dentro del bloque auxiliar de informacion. */
+.informacion a{
+color: black;
+}
+
+/* Estilos generales de las paginas secundarias. */
+/* Espaciado superior reservado para las paginas internas. */
+.pagina-secundaria {
+    padding-top: 28px;
+}
+
+/* Introduccion y titulos principales de las paginas internas. */
+.introduccion {
+    max-width: 760px;
+    margin-bottom: 28px;
+}
+
+/* Etiqueta superior de la introduccion interna. */
+.introduccion .texto-pequeno {
+    margin: 0 0 6px;
+    color: var(--color-green-dark);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-align:center;
+}
+
+/* Titulo principal de la pagina interna. */
+.introduccion h2 {
+    margin: 0;
+    color: #29352a;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.1;
+    text-align:center;
+    text-wrap:calc();
+}
+
+/* Texto introductorio situado al final del encabezado. */
+.introduccion > p:last-child {
+    margin: 12px 0 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    text-align: center;
+}
+
+/* Cuadricula de historias y tarjetas de catalogo. */
+/* Cuadricula de historias y tarjetas de catalogo. */
+.lista-historia,
+.lista-catalogo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Tarjetas reutilizadas por historia, catalogo y contacto. */
+.tarjeta-historia,
+.tarjeta-catalogo,
+.panel-contacto {
+    overflow: hidden;
+    border: 1px solid rgb(71 126 58 / 12%);
+    border-radius: 16px;
+    background: rgb(255 255 255 / 84%);
+    box-shadow: var(--card-shadow);
+}
+
+/* Imagen superior de las tarjetas de historia. */
+.tarjeta-historia img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Cuerpo textual de las tarjetas de historia. */
+.texto-historia {
+    padding: 20px;
+}
+
+.texto-historia h3,
+.tarjeta-catalogo h3,
+.panel-contacto h3 {
+    margin: 0 0 8px;
+    color: #344735;
+    font-size: 1.3rem;
+}
+
+.texto-historia p,
+.tarjeta-catalogo p,
+.panel-contacto p {
+    margin: 0;
+    line-height: 1.65;
+}
+
+/* Cuatro columnas para el catalogo en pantallas grandes. */
+.lista-catalogo {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Imagen del producto dentro de la tarjeta de catalogo. */
+.tarjeta-catalogo img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+/* Contenedor textual dentro de cada tarjeta de catalogo. */
+.tarjeta-catalogo > div {
+    padding: 16px;
+}
+
+/* Nombre del producto en la tarjeta de catalogo. */
+.tarjeta-catalogo h3 {
+    font-size: 1.15rem;
+}
+
+/* Panel inferior reutilizable para convocar a la accion. */
+.panel-contacto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(20px, 4vw, 36px);
+}
+
+.texto-panel {
+    max-width: 700px;
+}
+
+.panel-contacto p + p {
+    margin-top: 14px;
+    color: #656a63;
+    font-size: .92rem;
+}
+
+.acciones-contacto {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.enlace {
+    color: var(--color-green-dark);
+    font-weight: 700;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+/* Adaptacion de las cuadriculas y del panel para pantallas medianas. */
+@media (max-width: 760px) {
+    .lista-catalogo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel-contacto {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .acciones-contacto {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .seccion-nosotros {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        min-height: 0;
+        padding-bottom: 22px;
+    }
+
+    /* Galeria responsiva de imagenes de ganado. */
+    .galeria-ganado {
+        width: min(100%, 520px);
+        padding-top: 0;
+    }
+
+    .catalogo {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .texto-catalogo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: 0 20px;
+    }
+
+    .texto-catalogo h3,
+    .texto-catalogo ul {
+        grid-column: 1;
+    }
+
+    .texto-catalogo ul {
+        grid-row: 2 / span 2;
+    }
+
+    .bloque-contacto {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        margin-top: 0;
+    }
+
+    .lista-productos {
+        padding-top: 8px;
+    }
+}
+
+/* Ajustes compactos para telefonos de hasta 520 px. */
+@media (max-width: 520px) {
+    .encabezado {
+        padding: 8px 8px 0;
+    }
+
+    .menu {
+        gap: 4px;
+        padding: 9px 0;
+    }
+
+    .menu a {
+        min-height: 38px;
+        padding: 0 12px;
+        font-size: .88rem;
+    }
+
+    .contenedor {
+        min-height: 106px;
+    }
+
+    /* Marca principal: logo y titulo sobre el encabezado. */
+    .marcado {
+        gap: 7px;
+        padding: 10px;
+    }
+
+    /* Subtitulo debajo de la marca principal. */
+
+    .logo {
+        width: 72px;
+        max-height: 66px;
+    }
+
+    .marcado h1 {
+        font-size: clamp(2.25rem, 12vw, 3rem);
+    }
+
+    .nombre-marca {
+        min-height: 37px;
+    }
+
+    .contenido {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .pagina-secundaria {
+        padding-top: 22px;
+    }
+
+    .lista-historia,
+    .lista-catalogo {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .tarjeta-historia img,
+    .tarjeta-catalogo img {
+        height: 190px;
+    }
+
+    .galeria-ganado {
+        gap: 10px;
+    }
+
+    .tarjeta-ganado {
+        height: 75px;
+    }
+
+    .texto-catalogo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .texto-catalogo h3,
+    .texto-catalogo ul,
+    .bloque-contacto {
+        grid-column: 1;
+    }
+
+    .texto-catalogo ul {
+        grid-row: auto;
+    }
+
+    .bloque-contacto {
+        grid-row: auto;
+        margin-top: 16px;
+    }
+
+    .lista-productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .tarjeta-producto {
+        min-height: 66px;
+        padding: 9px 11px;
+    }
+
+    .tarjeta-producto h4 {
+        font-size: .98rem;
+    }
+}
+
+/* Respeta la preferencia del usuario para reducir animaciones. */
+@media (prefers-reduced-motion: reduce) {
+    .boton,
+    .mmenu a {
+        transition: none;
+    }
+}
+
+/* Estilos propios de la pagina de inicio. */
+.pagina-inicio {
+    min-width: 320px;
+    color: #242824;
+    background: #f7f7f4;
+}
+
+/* Espaciado del encabezado dentro de la pagina de inicio. */
+.pagina-inicio .encabezado {
+    padding: 10px 10px 0;
+}
+
+/* Altura del contenedor principal de la pagina de inicio. */
+.pagina-inicio .contenedor {
+    min-height: 146px;
+}
+
+/* Marca enlazada situada dentro del encabezado de inicio. */
+.pagina-inicio .marca {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Marca compacta reutilizada en encabezados y pies. */
+.pie-marca {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 9px;
+    color: var(--color-green-dark);
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-decoration: none;
+}
+
+/* Imagen de la marca en la cabecera de inicio. */
+.inicio-marca img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+/* Contornos visibles al navegar con teclado en la pagina de inicio. */
+/* Contornos visibles para los elementos interactivos de inicio. */
+.inicio-boton:focus-visible,
+.inicio-destacado:focus-visible,
+.inicio-producto:focus-visible,
+.inicio-pie a:focus-visible {
+    outline: 3px solid #a9cb9d;
+    outline-offset: 3px;
+}
+
+/* Hero principal de la pagina de inicio. */
+.inicio-hero {
+    position: relative;
+    display: grid;
+    min-height: clamp(330px, 38vw, 470px);
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    object-fit: contain;
+    background: #f9fcfa;
+}
+
+/* Fondo, superposiciones y contenido central del hero. */
+/* Imagen de fondo adaptable del hero principal. */
+.inicio-hero-fondo {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    margin-inline: auto;
+    object-fit: contain;
+}
+
+/* Imagen absoluta usada como fondo del catalogo. */
+/* Posicionamiento del fondo dentro de la seccion de catalogo. */
+.catalogo-fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Superposicion desactivada en el hero principal. */
+.inicio-hero::before {
+    background: transparent;
+}
+/* Superposicion oscura sobre el fondo del catalogo. */
+/* Gradiente aplicado sobre la imagen del catalogo. */
+.inicio-catalogo::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background: linear-gradient(90deg, rgb(13 23 16 / 76%), rgb(17 24 18 / 48%) 58%, rgb(22 28 20 / 35%));
+}
+
+.inicio-hero-contenido {
+    width: min(100%, 850px);
+    padding: 52px 24px 60px;
+    color: #fff;
+    text-align: center;
+}
+
+/* Etiqueta superior usada en los encabezados destacados. */
+.inicio-ceja {
+    margin: 0 0 12px;
+    color: #d3e2cd;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+/* Titular principal del hero de inicio. */
+.inicio-hero h2 {
+    max-width: 780px;
+    margin: 0 auto;
+    font-size: clamp(2.1rem, 5vw, 3.8rem);
+    line-height: 1.08;
+    text-wrap: balance;
+    text-shadow: 0 2px 10px rgb(0 0 0 / 30%);
+}
+
+/* Parrafo descriptivo del hero principal. */
+.inicio-hero-contenido > p:not(.inicio-ceja) {
+    max-width: 660px;
+    margin: 18px auto 0;
+    color: rgb(255 255 255 / 90%);
+    font-size: clamp(1rem, 1.6vw, 1.12rem);
+    line-height: 1.6;
+}
+
+/* Contenedor de botones principales del hero. */
+.inicio-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* Botones visuales del hero y sus variantes. */
+.inicio-boton {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+/* Elevacion y sombra al pasar el cursor por los botones. */
+.inicio-boton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgb(0 0 0 / 20%);
+}
+
+/* Variante verde del boton principal. */
+.inicio-boton-principal {
+    background: var(--color-green);
+    color: #fff;
+}
+
+/* Estado hover del boton principal verde. */
+.inicio-boton-principal:hover {
+    background: var(--color-green-dark);
+}
+
+/* Variante clara usada sobre fondos oscuros. */
+.inicio-boton-claro {
+    border-color: rgb(255 255 255 / 76%);
+    background: rgb(255 255 255 / 94%);
+    color: #354336;
+}
+
+/* Cuadricula de accesos destacados. */
+.inicio-destacados {
+    display: grid;
+    width: min(100%, 1080px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: -1px auto 0;
+    padding: 34px 22px 40px;
+}
+
+/* Presentacion de servicios con texto e imagenes. */
+.inicio-servicios {
+    width: min(calc(100% - 44px), 1080px);
+    align-items: center;
+    gap: 28px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 18px 0 42px;
+}
+
+/* Titular destacado dentro de la seccion de servicios. */
+.inicio-servicios .texto-nosotros h2 {
+    max-width: 560px;
+    color: #29352a;
+    font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+    font-weight: 700;
+    line-height: 1.12;
+}
+
+/* Etiqueta verde dentro de la seccion de servicios. */
+.inicio-servicios .texto-nosotros .inicio-ceja {
+    margin-bottom: 8px;
+    color: var(--color-green-dark);
+    font-size: .78rem;
+}
+
+/* Parrafo final de la presentacion de servicios. */
+.inicio-servicios .texto-nosotros > p:last-child {
+    max-width: 560px;
+    color: #5d645b;
+    line-height: 1.65;
+}
+
+/* Galeria adaptada dentro de la seccion de servicios. */
+.inicio-servicios .galeria-ganado {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 0;
+}
+
+/* Tarjetas mas altas dentro de la galeria de servicios. */
+.inicio-servicios .tarjeta-ganado {
+    height: clamp(130px, 17vw, 190px);
+    border-radius: 14px;
+}
+
+/* Tarjetas individuales de accesos destacados. */
+/* Variante verde de las tarjetas destacadas. */
+.inicio-2{
+    min-height: 158px;
+    padding: 18px 16px;
+    border: 1px solid rgb(71 126 58 / 30%);
+    border-radius: 14px;
+    background: #fff;
+    background-color: rgb(147, 245, 149);
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgb(28 43 27 / 7%);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+/* Variante principal reutilizada por los accesos destacados. */
+/* Tarjeta principal reutilizada para cada acceso destacado. */
+.inicio-destacado {
+    min-height: 158px;
+    padding: 18px 16px;
+    border: 1px solid rgb(71 126 58 / 30%);
+    border-radius: 14px;
+    background: #fff;
+    background-color: rgb(241, 156, 156);
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgb(28 43 27 / 7%);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+/* Estado interactivo de la variante verde destacada. */
+.inicio-2:hover{
+    transform: translateY(-3px);
+    border-color: var(--color-green);
+    box-shadow: 0 8px 20px rgb(28 43 27 / 12%);
+}
+/* Estado interactivo de las tarjetas destacadas. */
+.inicio-destacado:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-green);
+    box-shadow: 0 8px 20px rgb(28 43 27 / 12%);
+}
+
+/* Icono pequeno de cada tarjeta destacada. */
+.destacado-icono {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    margin: 0 auto 10px;
+    border: 1px solid rgb(71 126 58 / 48%);
+    border-radius: 12px;
+    color: var(--color-green-dark);
+    font-size: .76rem;
+    font-weight: 800;
+}
+/* Titulo dentro de la variante verde destacada. */
+.inicio-2 h2{
+    margin: 0;
+    color: #344735;
+    font-size: .94rem;
+}
+/* Titulo dentro de cada tarjeta destacada. */
+.inicio-destacado h2 {
+    margin: 0;
+    color: #344735;
+    font-size: .94rem;
+}
+/* Texto descriptivo de la variante verde destacada. */
+.inicio-2 p{
+    margin: 7px 0 0;
+    color: #666d64;
+    font-size: .8rem;
+    line-height: 1.45;
+}
+/* Texto descriptivo de cada tarjeta destacada. */
+.inicio-destacado p {
+    margin: 7px 0 0;
+    color: #666d64;
+    font-size: .8rem;
+    line-height: 1.45;
+}
+
+/* Seccion informativa con fondo de catalogo. */
+.inicio-catalogo {
+    position: relative;
+    min-height: 270px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #4a5146;
+}
+
+.catalogo-fondo {
+    object-position: center 35%;
+}
+
+.inicio-catalogo::before {
+    background: linear-gradient(90deg, rgb(21 26 21 / 80%), rgb(25 31 25 / 58%) 56%, rgb(20 26 19 / 45%));
+}
+
+/* Contenido dividido entre introduccion y lista de catalogo. */
+.catalogo-contenido {
+    display: grid;
+    width: min(100%, 1180px);
+    min-height: 270px;
+    grid-template-columns: minmax(240px, .8fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: 30px;
+    margin: 0 auto;
+    padding: 34px 24px;
+}
+
+/* Introduccion textual de la seccion de catalogo. */
+.catalogo-intro {
+    color: #fff;
+}
+
+/* Separacion de la etiqueta dentro del catalogo. */
+.catalogo-intro .inicio-ceja {
+    margin-bottom: 8px;
+}
+
+/* Titular principal del bloque de catalogo. */
+.catalogo-intro h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.4vw, 2rem);
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+/* Subtitulo secundario del bloque de catalogo. */
+.catalogo-intro h3 {
+    margin: 8px 0 0;
+    color: #fff;
+    font-size: 1.05rem;
+}
+
+/* Parrafo descriptivo dentro del bloque de catalogo. */
+.catalogo-intro > p:not(.inicio-ceja) {
+    margin: 6px 0 8px;
+    color: rgb(255 255 255 / 84%);
+    font-size: .94rem;
+    line-height: 1.5;
+}
+
+/* Accesos a acciones dentro del catalogo. */
+.catalogo-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Lista visual de categorias disponibles. */
+.catalogo-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 12px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+    color: rgb(255 255 255 / 88%);
+    font-size: .84rem;
+}
+
+/* Punto decorativo delante de cada elemento del catalogo. */
+.catalogo-lista li::before {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #b6d5aa;
+    content: "";
+}
+
+/* Cuadricula de productos mostrados en la pagina de inicio. */
+.inicio-productos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Tarjetas de productos con imagen y nombre. */
+/* Variante verde de las tarjetas de producto de inicio. */
+.inicio-1{
+       display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+.inicio-1{
+      display: flex;
+    min-width: 0;
+    min-height: 176px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid rgb(71 126 58 / 36%);
+    border-radius: 12px;
+    background: #fff;
+    background-color: rgb(153, 244, 164);
+    color: #303830;
+    font-size: .78rem;
+    font-weight: 900;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+/* Variante principal de las tarjetas de productos. */
+.inicio-producto {
+    display: flex;
+    min-width: 0;
+    min-height: 176px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid rgb(71 126 58 / 36%);
+    border-radius: 12px;
+    background: #fff;
+    background-color: rgb(244, 153, 153);
+    color: #303830;
+    font-size: .78rem;
+    font-weight: 900;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+/* Elevacion al pasar el cursor por una tarjeta de producto. */
+.inicio-producto:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 24%);
+}
+/* Elevacion al pasar el cursor por la variante verde de producto. */
+.inicio-1:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 24%);
+}
+/* Imagen circular de la variante verde de producto. */
+.inicio-1 img{
+        width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+/* Imagen circular dentro de cada tarjeta de producto. */
+.inicio-producto img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Pie de pagina especifico de la pagina de inicio. */
+.inicio-pie {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px 24px;
+    padding: 24px max(24px, calc((100% - 1132px) / 2));
+    background: #171a18;
+    color: rgb(255 255 255 / 74%);
+    font-size: .78rem;
+}
+
+/* Marca clara usada dentro del pie de pagina. */
+.pie-marca {
+    color: #fff;
+}
+
+/* Logotipo dentro del pie de pagina. */
+.pie-marca img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+/* Texto asociado al logotipo del pie de pagina. */
+.pie-marca span {
+    color: #f2f2ee;
+}
+
+/* Texto legal o descriptivo del pie de pagina. */
+.inicio-pie > p {
+    margin: 0;
+}
+
+/* Navegacion secundaria dentro del pie de pagina. */
+.inicio-pie nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Enlaces visibles dentro de la navegacion del pie. */
+.inicio-pie nav a {
+    color: rgb(255 255 255 / 82%);
+    text-decoration: none;
+}
+
+/* Cambio de color al pasar el cursor por los enlaces del pie. */
+.inicio-pie nav a:hover {
+    color: #c9e0be;
+}
+
+/* Linea inferior con derechos o informacion secundaria. */
+.inicio-pie small {
+    grid-column: 1 / -1;
+    padding-top: 12px;
+    border-top: 1px solid rgb(255 255 255 / 14%);
+    color: rgb(255 255 255 / 60%);
+    text-align: center;
+}
+
+/* Adaptacion responsiva de la pagina de inicio. */
+@media (max-width: 760px) {
+    .pagina-inicio .encabezado {
+        padding: 8px 8px 0;
+    }
+
+    .pagina-inicio .contenedor {
+        min-height: 124px;
+    }
+
+    .inicio-destacados {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 26px 16px 30px;
+    }
+
+    .inicio-servicios {
+        width: min(calc(100% - 32px), 520px);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding: 12px 0 30px;
+    }
+
+    .inicio-servicios .galeria-ganado {
+        width: 100%;
+    }
+
+    .catalogo-contenido {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .catalogo-intro {
+        text-align: center;
+    }
+
+    .inicio-pie {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 24px 16px;
+        text-align: center;
+    }
+}
+
+    .inicio-acciones {
+        flex-direction: column;
+        align-items: stretch;
+        width: min(100%, 300px);
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .inicio-destacados {
+        gap: 10px;
+        padding: 22px 12px 26px;
+    }
+
+    .inicio-servicios {
+        width: calc(100% - 24px);
+    }
+
+    .inicio-destacado {
+        min-height: 150px;
+        padding: 14px 10px;
+    }
+
+    .inicio-productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalogo-contenido {
+        padding: 30px 16px;
+    }
+
+
+/* Estilos propios de la pagina de contacto. */
+.pagina-contacto .introduccion {
+    max-width: 720px;
+}
+
+/* Cuadricula y tarjetas de metodos de contacto. */
+.lista-contacto {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tarjeta-contacto {
+    position: relative;
+    min-height: 250px;
+    overflow: hidden;
+    padding: clamp(22px, 4vw, 32px);
+    border: 1px solid rgb(71 126 58 / 16%);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 100% 0, rgb(91 151 75 / 14%), transparent 36%),
+        #fff;
+    box-shadow: 0 5px 18px rgb(28 43 27 / 7%);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+/* Elevacion y realce al pasar el cursor por una tarjeta de contacto. */
+.tarjeta-contacto:hover {
+    transform: translateY(-5px);
+    border-color: rgb(71 126 58 / 42%);
+    box-shadow: 0 14px 28px rgb(28 43 27 / 13%);
+}
+
+/* Contenedor responsivo para el mapa embebido. */
+.cuadro{
+    width: 100%;
+    max-width: 600px;
+    height: 400px;
+    margin:20px auto;
+    border: 3px solid #2c3e50;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) 
+}
+/* Iframe que ocupa todo el contenedor del mapa. */
+.cuadro iframe{
+    width: 100%;
+    height: 100%;
+    border:0;
+
+}
+
+/* Numeracion decorativa y etiquetas de las tarjetas de contacto. */
+.contacto-numero {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    color: rgb(71 126 58 / 13%);
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* Etiqueta pequena sobre el titulo de cada tarjeta. */
+.contacto-etiqueta {
+    margin: 0 0 8px;
+    color: var(--color-green-dark);
+    font-size: .73rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+/* Titulo principal dentro de la tarjeta de contacto. */
+.tarjeta-contacto h3 {
+    position: relative;
+    margin: 0;
+    color: #29352a;
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+}
+
+/* Descripcion informativa dentro de cada tarjeta de contacto. */
+.tarjeta-contacto > p:not(.contacto-etiqueta) {
+    max-width: 340px;
+    min-height: 48px;
+    margin: 10px 0 22px;
+    color: #626a60;
+    font-size: .94rem;
+    line-height: 1.55;
+}
+
+/* Botones de accion usados en las tarjetas de contacto. */
+.boton-contacto {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 17px;
+    border: 1px solid var(--color-green-dark);
+    border-radius: 999px;
+    background: var(--color-green-dark);
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+/* Elevacion y cambio de fondo al pasar por el boton de contacto. */
+.boton-contacto:hover {
+    transform: translateY(-2px);
+    background: #355f2d;
+}
+
+/* Contornos visibles para botones y enlaces de servicios. */
+.boton-contacto:focus-visible,
+.enlace-servicio:focus-visible {
+    outline: 3px solid #9fc68f;
+    outline-offset: 3px;
+}
+
+/* Variantes visuales segun el canal de contacto. */
+.tarjeta-contacto-instagram {
+    background:
+        radial-gradient(circle at 100% 0, rgb(195 73 97 / 15%), transparent 38%),
+        #fff;
+}
+
+/* Fondo con acento azul para la tarjeta de ubicacion. */
+.tarjeta-contacto-ubicacion {
+    background:
+        radial-gradient(circle at 100% 0, rgb(68 135 160 / 14%), transparent 38%),
+        #fff;
+}
+
+/* Presentacion de las tarjetas de servicios. */
+.lista-servicios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.tarjeta-servicio {
+    overflow: hidden;
+    border: 1px solid rgb(71 126 58 / 15%);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgb(28 43 27 / 8%);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+/* Elevacion y sombra al pasar el cursor por una tarjeta de servicio. */
+.tarjeta-servicio:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 28px rgb(28 43 27 / 13%);
+}
+
+/* Imagen y efecto visual de cada tarjeta de servicio. */
+.imagen-servicio {
+    position: relative;
+    height: clamp(190px, 25vw, 270px);
+    overflow: hidden;
+    background: #dce4d8;
+}
+
+/* Degradado inferior sobre la imagen del servicio. */
+.imagen-servicio::after {
+    position: absolute;
+    inset: 45% 0 0;
+    content: "";
+    background: linear-gradient(transparent, rgb(0 0 0 / 46%));
+    pointer-events: none;
+}
+
+/* Imagen adaptable dentro de la tarjeta de servicio. */
+.imagen-servicio img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+/* Zoom suave al pasar el cursor por la tarjeta de servicio. */
+.tarjeta-servicio:hover .imagen-servicio img {
+    transform: scale(1.04);
+}
+
+/* Posicion de recorte aplicada a la imagen bovina. */
+.imagen-servicio-bovinos img {
+    object-position: center 40%;
+}
+
+/* Etiqueta situada sobre la imagen del servicio. */
+.etiqueta-servicio {
+    position: absolute;
+    z-index: 1;
+    bottom: 16px;
+    left: 18px;
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+/* Texto descriptivo de las tarjetas de servicio. */
+.texto-servicio {
+    padding: clamp(20px, 3vw, 28px);
+}
+
+/* Titulo principal de la tarjeta de servicio. */
+.texto-servicio h3 {
+    margin: 0;
+    color: #29352a;
+    font-size: 1.7rem;
+}
+
+/* Descripcion detallada dentro de la tarjeta de servicio. */
+.texto-servicio > p:not(.contacto-etiqueta) {
+    min-height: 78px;
+    margin: 10px 0 18px;
+    color: #626a60;
+    line-height: 1.65;
+}
+
+/* Enlace secundario dentro de las tarjetas de servicio. */
+.enlace-servicio {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--color-green-dark);
+    font-size: .9rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* Flecha o icono animado dentro del enlace de servicio. */
+.enlace-servicio span {
+    transition: transform .18s ease;
+}
+
+/* Desplazamiento horizontal del icono al pasar el cursor. */
+.enlace-servicio:hover span {
+    transform: translateX(4px);
+}
+
+/* Bloque final de llamada a la accion para los servicios. */
+.llamada-servicios {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 24px;
+    padding: clamp(22px, 4vw, 34px);
+    border-radius: 18px;
+    background: #29372b;
+    color: #fff;
+}
+
+/* Etiqueta clara dentro de la llamada final de servicios. */
+.llamada-servicios .contacto-etiqueta {
+    color: #c5ddb9;
+}
+
+/* Titular principal de la llamada final de servicios. */
+.llamada-servicios h2 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.8vw, 1.8rem);
+}
+
+/* Boton claro dentro del bloque oscuro de llamada a la accion. */
+.llamada-servicios .boton-contacto {
+    flex: 0 0 auto;
+    border-color: #fff;
+    background: #fff;
+    color: #344735;
+}
+
+/* Estado hover del boton claro de llamada a la accion. */
+.llamada-servicios .boton-contacto:hover {
+    background: #e7f0e2;
+}
